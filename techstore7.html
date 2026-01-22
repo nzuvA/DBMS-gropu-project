@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore Kenya v12.0 - Premium Electronics with Stunning Animations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .search-highlight {
+            background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-blue-50 to-purple-50 font-sans">
+    <!-- Enhanced Header with Search -->
+    <header class="bg-white/95 backdrop-blur-md shadow-xl sticky top-0 z-50 border-b border-blue-100">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold gradient-text font-poppins">🇰🇪 TechStore Kenya v12.0</h1>
+                    <span class="bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs px-2 py-1 rounded-full font-bold">PREMIUM</span>
+                </div>
+                
+                <!-- Enhanced Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" placeholder="Search products, brands, or categories..." 
+                               class="w-full px-4 py-2 pl-10 pr-4 border-2 border-blue-200 rounded-full focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-blue-400">🔍</span>
+                        </div>
+                        <div id="searchResults" class="absolute top-full left-0 right-0 bg-white shadow-xl rounded-lg mt-2 max-h-96 overflow-y-auto hidden z-50 border border-gray-200">
+                            <!-- Search results will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 font-medium">Products</a>
+                    <a href="#deals" class="text-gray-700 hover:text-blue-600 font-medium">Deals</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Wishlist Button -->
+                    <button id="wishlistBtn" class="relative text-gray-700 hover:text-red-500">
+                        <span class="text-2xl">❤️</span>
+                        <span id="wishlistCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    
+                    <div id="authButtons" class="flex items-center space-x-3">
+                        <button id="loginBtn" class="text-gray-700 hover:text-blue-600 font-medium">Login</button>
+                        <button id="registerBtn" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 font-medium shadow-lg">Register</button>
+                    </div>
+                    <div id="userMenu" class="hidden flex items-center space-x-3">
+                        <span id="welcomeUser" class="text-gray-700 font-medium"></span>
+                        <button id="logoutBtn" class="text-red-600 hover:text-red-700 font-medium">Logout</button>
+                    </div>
+                    <button id="cartBtn" class="relative bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-lg hover:from-green-700 hover:to-emerald-700 shadow-lg">
+                        🛒 Cart (<span id="cartCount">0</span>)
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Enhanced Hero Section -->
+        <section id="home" class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div>
+                    <h2 class="text-6xl font-bold mb-6 font-poppins">Kenya's Premier Electronics Store</h2>
+                    <p class="text-xl mb-8 max-w-3xl mx-auto font-light">Discover cutting-edge technology with authentic Kenyan pricing, premium quality, and exceptional customer service that sets us apart</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 font-poppins shadow-xl">
+                        🛍️ Shop Now
+                    </button>
+                    <button onclick="document.getElementById('deals').scrollIntoView({behavior: 'smooth'})" class="glass-effect text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/20 font-poppins shadow-xl">
+                        🔥 View Deals
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Special Offers Banner -->
+        <section id="deals" class="bg-gradient-to-r from-red-500 via-pink-500 to-purple-600 text-white py-12 relative">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center">
+                    <h2 class="text-5xl font-bold mb-6 font-poppins bg-gradient-to-r from-yellow-400 to-orange-400 p-4 rounded-xl">🔥 MEGA SALE EVENT v12.0 🔥</h2>
+                    <p class="text-2xl mb-8 font-medium">Up to KSh 200,000 OFF on Premium Electronics • Limited Time Only!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                        <div class="glass-effect rounded-xl px-6 py-4 hover:bg-white/20">
+                            <span class="text-3xl block mb-2">📱</span>
+                            <div class="font-bold text-lg">Phones</div>
+                            <div class="text-sm opacity-90">Up to KSh 30,000 OFF</div>
+                        </div>
+                        <div class="glass-effect rounded-xl px-6 py-4 hover:bg-white/20">
+                            <span class="text-3xl block mb-2">💻</span>
+                            <div class="font-bold text-lg">Laptops</div>
+                            <div class="text-sm opacity-90">Up to KSh 200,000 OFF</div>
+                        </div>
+                        <div class="glass-effect rounded-xl px-6 py-4 hover:bg-white/20">
+                            <span class="text-3xl block mb-2">🎧</span>
+                            <div class="font-bold text-lg">Accessories</div>
+                            <div class="text-sm opacity-90">Up to KSh 25,000 OFF</div>
+                        </div>
+                        <div class="glass-effect rounded-xl px-6 py-4 hover:bg-white/20">
+                            <span class="text-3xl block mb-2">⚡</span>
+                            <div class="font-bold text-lg">Flash Sale</div>
+                            <div class="text-sm opacity-90">Extra 15% OFF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Products Section -->
+        <section id="products" class="py-20 bg-gradient-to-b from-white to-blue-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-gray-800 gradient-text">Featured Products</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover amazing deals on premium electronics with authentic Kenyan pricing and unmatched quality</p>
+                </div>
+                
+                <!-- Enhanced Category Filter -->
+                <div class="flex flex-wrap justify-center mb-12 gap-3">
+                    <button onclick="filterProducts('all')" class="filter-btn bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full hover:from-blue-700 hover:to-purple-700 shadow-lg font-medium">
+                        All Products
+                    </button>
+                    <button onclick="filterProducts('phones')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        📱 Phones
+                    </button>
+                    <button onclick="filterProducts('laptops')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        💻 Laptops
+                    </button>
+                    <button onclick="filterProducts('accessories')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        🎧 Accessories
+                    </button>
+                    <button onclick="filterProducts('gaming')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        🎮 Gaming
+                    </button>
+                    <button onclick="filterProducts('smart-home')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        🏠 Smart Home
+                    </button>
+                    <button onclick="filterProducts('cameras')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full hover:bg-gray-100 shadow-lg border border-gray-200 font-medium">
+                        📷 Cameras
+                    </button>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="flex justify-between items-center mb-8">
+                    <div class="text-gray-600">
+                        <span id="productCount">80</span> products found
+                    </div>
+                    <select id="sortSelect" class="bg-white border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="default">Sort by: Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="discount">Highest Discount</option>
+                    </select>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button id="loadMoreBtn" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 font-semibold shadow-lg hidden">
+                        Load More Products
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced About Section -->
+        <section id="about" class="bg-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-8 text-gray-800 gradient-text">Why Choose TechStore Kenya v12.0?</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Experience the future of electronics shopping with our enhanced platform featuring advanced search, personalized recommendations, and premium customer service</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 hover:shadow-xl">
+                        <div class="text-5xl mb-4">🚚</div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Free Delivery</h3>
+                        <p class="text-gray-600">Free delivery in Nairobi on orders over KSh 50,000. Same-day delivery available!</p>
+                    </div>
+                    <div class="text-center p-8 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 hover:shadow-xl">
+                        <div class="text-5xl mb-4">📱</div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">M-Pesa Payment</h3>
+                        <p class="text-gray-600">Secure M-Pesa, Airtel Money & Bank transfers with instant confirmation</p>
+                    </div>
+                    <div class="text-center p-8 rounded-xl bg-gradient-to-br from-yellow-50 to-orange-50 hover:shadow-xl">
+                        <div class="text-5xl mb-4">⭐</div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Quality Guarantee</h3>
+                        <p class="text-gray-600">30-day money-back guarantee with extended warranty options</p>
+                    </div>
+                    <div class="text-center p-8 rounded-xl bg-gradient-to-br from-pink-50 to-red-50 hover:shadow-xl">
+                        <div class="text-5xl mb-4">🔍</div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Smart Search</h3>
+                        <p class="text-gray-600">Advanced search with AI-powered recommendations and instant results</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Contact Section -->
+        <section id="contact" class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white py-20 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold mb-12 font-poppins">Get In Touch</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div class="glass-effect rounded-xl p-8 hover:bg-white/20">
+                            <div class="text-6xl mb-4">📱</div>
+                            <h3 class="text-2xl font-semibold mb-4">WhatsApp Support</h3>
+                            <p class="mb-6">Get instant help with orders, product questions, and technical support!</p>
+                            <a href="https://wa.me/254712305031" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 font-semibold shadow-xl">
+                                <span class="mr-2">💬</span>
+                                Chat on WhatsApp
+                            </a>
+                            <p class="mt-4 text-sm opacity-90">+254 712 305 031</p>
+                        </div>
+                        <div class="glass-effect rounded-xl p-8 hover:bg-white/20">
+                            <div class="text-6xl mb-4">📧</div>
+                            <h3 class="text-2xl font-semibold mb-4">Email Support</h3>
+                            <p class="mb-6">Send us detailed inquiries and get comprehensive responses within 24 hours!</p>
+                            <a href="mailto:ceasermwangangi@gmail.com" class="inline-flex items-center bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 font-semibold shadow-xl">
+                                <span class="mr-2">✉️</span>
+                                Email Us
+                            </a>
+                            <p class="mt-4 text-sm opacity-90">ceasermwangangi@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Shopping Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full p-8 shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold gradient-text">Shopping Cart</h3>
+                    <button id="closeCart" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                <div id="cartItems" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="border-t pt-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xl font-semibold">Total: KSh <span id="cartTotal">0</span></span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="clearCartBtn" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg hover:bg-gray-300 font-medium">
+                            Clear Cart
+                        </button>
+                        <button id="checkoutBtn" class="flex-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 px-6 rounded-lg hover:from-green-700 hover:to-emerald-700 font-semibold shadow-lg">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full p-8 shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold gradient-text">❤️ My Wishlist</h3>
+                    <button id="closeWishlist" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                <div id="wishlistItems" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                    <!-- Wishlist items will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-start justify-center min-h-full p-4 py-8">
+            <div class="bg-white rounded-xl max-w-3xl w-full shadow-2xl max-h-[90vh] overflow-hidden flex flex-col">
+                <!-- Fixed Header -->
+                <div class="flex justify-between items-center p-6 border-b border-gray-200 bg-white">
+                    <h3 class="text-2xl font-bold gradient-text">Secure Checkout</h3>
+                    <button id="closeCheckout" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <!-- Scrollable Content -->
+                <div class="flex-1 overflow-y-auto p-6">
+                    <div class="bg-gradient-to-r from-green-100 to-emerald-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg mb-6">
+                        <strong>🔒 Secure Payment:</strong> Choose your preferred payment method below. You'll receive detailed payment instructions after placing your order.
+                    </div>
+                    
+                    <form id="checkoutForm">
+                        <div class="space-y-6">
+                            <!-- Customer Information -->
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-semibold mb-4 text-gray-800">📋 Customer Information</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="customerName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                        <input type="text" id="customerName" name="customerName" required 
+                                               placeholder="Enter your full name"
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label for="customerPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                        <input type="tel" id="customerPhone" name="customerPhone" required 
+                                               placeholder="0712345678"
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <label for="customerEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                    <input type="email" id="customerEmail" name="customerEmail" required 
+                                           placeholder="your.email@example.com"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div class="mt-4">
+                                    <label for="customerAddress" class="block text-sm font-medium text-gray-700 mb-2">Shipping Address *</label>
+                                    <textarea id="customerAddress" name="customerAddress" required rows="3" 
+                                              placeholder="Enter your complete delivery address including building, street, area, and city"
+                                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Methods -->
+                            <div class="bg-blue-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-semibold mb-4 text-gray-800">💳 Choose Your Payment Method</h4>
+                                <div class="space-y-4">
+                                    <!-- M-Pesa Payment -->
+                                    <label class="payment-option flex items-start p-4 border-2 border-green-300 bg-green-50 rounded-xl hover:bg-green-100 cursor-pointer transition-all">
+                                        <input type="radio" name="paymentMethod" value="mpesa" required class="mt-1 mr-4 text-green-600 focus:ring-green-500">
+                                        <div class="flex items-start w-full">
+                                            <span class="text-4xl mr-4">📱</span>
+                                            <div class="flex-1">
+                                                <div class="font-bold text-green-800 text-lg">M-Pesa Payment</div>
+                                                <div class="text-sm text-green-700 mt-1">Send money directly to: <strong class="text-green-800">0712305031</strong></div>
+                                                <div class="flex flex-wrap gap-2 mt-2">
+                                                    <span class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full">✓ Instant</span>
+                                                    <span class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full">✓ Secure</span>
+                                                    <span class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full">✓ Most Popular</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- Bank Transfer -->
+                                    <label class="payment-option flex items-start p-4 border-2 border-blue-300 bg-blue-50 rounded-xl hover:bg-blue-100 cursor-pointer transition-all">
+                                        <input type="radio" name="paymentMethod" value="bank" required class="mt-1 mr-4 text-blue-600 focus:ring-blue-500">
+                                        <div class="flex items-start w-full">
+                                            <span class="text-4xl mr-4">🏦</span>
+                                            <div class="flex-1">
+                                                <div class="font-bold text-blue-800 text-lg">Bank Transfer</div>
+                                                <div class="text-sm text-blue-700 mt-1">Get complete bank details via WhatsApp</div>
+                                                <div class="flex flex-wrap gap-2 mt-2">
+                                                    <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full">✓ All Banks</span>
+                                                    <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full">✓ Secure</span>
+                                                    <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full">✓ Large Amounts</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- Airtel Money -->
+                                    <label class="payment-option flex items-start p-4 border-2 border-purple-300 bg-purple-50 rounded-xl hover:bg-purple-100 cursor-pointer transition-all">
+                                        <input type="radio" name="paymentMethod" value="airtel" required class="mt-1 mr-4 text-purple-600 focus:ring-purple-500">
+                                        <div class="flex items-start w-full">
+                                            <span class="text-4xl mr-4">📲</span>
+                                            <div class="flex-1">
+                                                <div class="font-bold text-purple-800 text-lg">Airtel Money</div>
+                                                <div class="text-sm text-purple-700 mt-1">Send money to: <strong class="text-purple-800">0712305031</strong></div>
+                                                <div class="flex flex-wrap gap-2 mt-2">
+                                                    <span class="bg-purple-200 text-purple-800 text-xs px-2 py-1 rounded-full">✓ Fast</span>
+                                                    <span class="bg-purple-200 text-purple-800 text-xs px-2 py-1 rounded-full">✓ Reliable</span>
+                                                    <span class="bg-purple-200 text-purple-800 text-xs px-2 py-1 rounded-full">✓ Airtel Users</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- Cash on Delivery -->
+                                    <label class="payment-option flex items-start p-4 border-2 border-orange-300 bg-orange-50 rounded-xl hover:bg-orange-100 cursor-pointer transition-all">
+                                        <input type="radio" name="paymentMethod" value="cash" required class="mt-1 mr-4 text-orange-600 focus:ring-orange-500">
+                                        <div class="flex items-start w-full">
+                                            <span class="text-4xl mr-4">💵</span>
+                                            <div class="flex-1">
+                                                <div class="font-bold text-orange-800 text-lg">Cash on Delivery</div>
+                                                <div class="text-sm text-orange-700 mt-1">Pay when you receive your order</div>
+                                                <div class="flex flex-wrap gap-2 mt-2">
+                                                    <span class="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full">✓ No Advance Payment</span>
+                                                    <span class="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full">✓ Nairobi Only</span>
+                                                    <span class="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full">✓ Inspect First</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Fixed Footer -->
+                <div class="border-t border-gray-200 p-6 bg-white">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xl font-semibold">Order Total: KSh <span id="checkoutTotal">0</span></span>
+                        <div class="text-sm text-gray-600">
+                            <span id="cartItemCount">0</span> items
+                        </div>
+                    </div>
+                    <button type="submit" form="checkoutForm" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-lg hover:from-blue-700 hover:to-purple-700 font-semibold text-lg shadow-lg transition-all">
+                        Complete Order 🚀
+                    </button>
+                    <p class="text-xs text-gray-500 text-center mt-2">
+                        By placing this order, you agree to our terms and conditions
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- M-Pesa Processing Modal -->
+    <div id="mpesaModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-lg w-full p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <div id="mpesaIcon" class="text-6xl mb-4">📱</div>
+                    <h3 class="text-3xl font-bold gradient-text mb-2">M-Pesa Payment</h3>
+                    <p class="text-gray-600 text-lg">Order #<span id="mpesaOrderNumber" class="font-bold text-blue-600"></span></p>
+                </div>
+                
+                <div id="mpesaStatus" class="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6 mb-8">
+                    <div class="flex items-center justify-center mb-4">
+                        <div id="mpesaSpinner" class="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+                    </div>
+                    <p id="mpesaMessage" class="text-center text-gray-700 font-medium">Initializing M-Pesa payment...</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div id="mpesaInstructions" class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-bold text-blue-800 mb-2">📱 What to expect:</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• You'll receive an M-Pesa prompt on your phone</li>
+                            <li>• Enter your M-Pesa PIN to complete payment</li>
+                            <li>• Payment confirmation will appear here</li>
+                            <li>• Keep this window open until payment is complete</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="mpesaActions" class="space-y-3">
+                        <button id="retryMpesa" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-3 px-4 rounded-lg hover:from-green-600 hover:to-emerald-600 font-semibold shadow-lg hidden">
+                            🔄 Retry Payment
+                        </button>
+                        <button id="cancelMpesa" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-300 font-medium">
+                            Cancel Payment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- M-Pesa Success Modal -->
+    <div id="mpesaSuccessModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-lg w-full p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-3xl font-bold gradient-text mb-2">Payment Successful!</h3>
+                    <p class="text-gray-600 text-lg">Order #<span id="successOrderNumber" class="font-bold text-blue-600"></span></p>
+                </div>
+                
+                <div id="transactionDetails" class="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6 mb-8">
+                    <!-- Transaction details will be inserted here -->
+                </div>
+                
+                <div class="space-y-4">
+                    <a id="successWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-4 px-6 rounded-lg hover:from-green-600 hover:to-emerald-600 font-semibold shadow-lg">
+                        <span class="mr-2">💬</span>
+                        Contact us on WhatsApp
+                    </a>
+                    <button id="closeMpesaSuccess" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-300 font-medium">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Payment Instructions Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-lg w-full p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-3xl font-bold gradient-text mb-2">Order Confirmed!</h3>
+                    <p class="text-gray-600 text-lg">Order #<span id="orderNumber" class="font-bold text-blue-600"></span></p>
+                </div>
+                
+                <div id="paymentInstructions" class="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8">
+                    <!-- Payment instructions will be inserted here -->
+                </div>
+                
+                <div class="space-y-4">
+                    <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-4 px-6 rounded-lg hover:from-green-600 hover:to-emerald-600 font-semibold shadow-lg">
+                        <span class="mr-2">💬</span>
+                        Contact us on WhatsApp
+                    </a>
+                    <button id="closePayment" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-300 font-medium">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Success Message -->
+    <div id="successMessage" class="fixed top-4 right-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-4 rounded-lg shadow-xl hidden z-50">
+        <div class="flex items-center">
+            <span class="mr-2">✓</span>
+            <span>Added to cart successfully!</span>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-md w-full p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-bold gradient-text font-poppins">Welcome Back!</h3>
+                    <p class="text-gray-600 mt-2">Sign in to your account</p>
+                </div>
+                <form id="loginForm">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="loginEmail" name="loginEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="loginPassword" name="loginPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 font-semibold font-poppins shadow-lg">
+                            Sign In
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600">Don't have an account? 
+                        <button id="switchToRegister" class="text-blue-600 hover:text-blue-700 font-semibold">Sign up</button>
+                    </p>
+                </div>
+                <button id="closeLogin" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-md w-full p-8 shadow-2xl zoom-in">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-bold gradient-text font-poppins">Create Account</h3>
+                    <p class="text-gray-600 mt-2">Join TechStore Kenya today</p>
+                </div>
+                <form id="registerForm">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="registerName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="registerName" name="registerName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent glow-on-hover">
+                        </div>
+                        <div>
+                            <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="registerEmail" name="registerEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent glow-on-hover">
+                        </div>
+                        <div>
+                            <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="registerPassword" name="registerPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent glow-on-hover">
+                        </div>
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent glow-on-hover">
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all font-semibold font-poppins shadow-lg glow-on-hover">
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600">Already have an account? 
+                        <button id="switchToLogin" class="text-blue-600 hover:text-blue-700 font-semibold hover-lift">Sign in</button>
+                    </p>
+                </div>
+                <button id="closeRegister" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl hover-lift">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12 animate-on-scroll">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="stagger-animation" style="animation-delay: 0.1s;">
+                    <h3 class="text-xl font-bold mb-4 gradient-text">TechStore Kenya v12.0</h3>
+                    <p class="text-gray-300">Kenya's premier electronics destination with cutting-edge technology and exceptional service.</p>
+                </div>
+                <div class="stagger-animation" style="animation-delay: 0.2s;">
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#home" class="hover:text-white transition-colors hover-lift">Home</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors hover-lift">Products</a></li>
+                        <li><a href="#deals" class="hover:text-white transition-colors hover-lift">Deals</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors hover-lift">About</a></li>
+                    </ul>
+                </div>
+                <div class="stagger-animation" style="animation-delay: 0.3s;">
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors hover-lift">Smartphones</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover-lift">Laptops</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover-lift">Gaming</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover-lift">Smart Home</a></li>
+                    </ul>
+                </div>
+                <div class="stagger-animation" style="animation-delay: 0.4s;">
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>📱 +254 712 305 031</li>
+                        <li>📧 ceasermwangangi@gmail.com</li>
+                        <li>📍 Nairobi, Kenya</li>
+                        <li>🕒 Mon-Sat: 8AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 TechStore Kenya v12.0. All rights reserved. Premium Electronics for Kenya 🇰🇪</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Massive product database with 80+ products across all electronics categories
+        const products = [
+            // iPhones (Enhanced)
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max",
+                price: 189999,
+                originalPrice: 199999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop&crop=center",
+                description: "Latest iPhone with titanium design, A17 Pro chip, and revolutionary 48MP camera system. Features 6.7\" Super Retina XDR display, up to 29 hours video playback, and premium titanium build.",
+                discount: 5,
+                badge: "NEW",
+                features: ["A17 Pro Chip", "48MP Camera", "Titanium Build", "USB-C"],
+                brand: "Apple",
+                rating: 4.9
+            },
+            {
+                id: 2,
+                name: "iPhone 15 Pro",
+                price: 159999,
+                originalPrice: 169999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop&crop=center",
+                description: "Pro iPhone with A17 Pro chip, advanced camera system, and titanium design. 6.1\" display perfect for one-handed use while maintaining all pro features.",
+                discount: 6,
+                badge: "POPULAR",
+                features: ["A17 Pro Chip", "Pro Camera", "Titanium", "Action Button"],
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 3,
+                name: "iPhone 15",
+                price: 129999,
+                originalPrice: 139999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop&crop=center",
+                description: "Standard iPhone 15 with USB-C, Dynamic Island, and 48MP main camera. Perfect balance of features and affordability with all-day battery life.",
+                discount: 7,
+                badge: "BESTSELLER",
+                features: ["USB-C", "Dynamic Island", "48MP Camera", "All-Day Battery"],
+                brand: "Apple",
+                rating: 4.7
+            },
+            {
+                id: 4,
+                name: "iPhone 14 Pro Max",
+                price: 149999,
+                originalPrice: 169999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop&crop=center",
+                description: "Previous generation Pro Max with A16 Bionic, Dynamic Island, and 48MP camera system. Excellent value with flagship features.",
+                discount: 12,
+                badge: "SALE",
+                features: ["A16 Bionic", "Dynamic Island", "48MP Pro Camera", "ProRAW"],
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 5,
+                name: "iPhone 13",
+                price: 89999,
+                originalPrice: 109999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop&crop=center",
+                description: "Reliable iPhone 13 with A15 Bionic chip, dual camera system, and excellent battery life. Great entry point to iPhone ecosystem.",
+                discount: 18,
+                badge: "GREAT VALUE",
+                features: ["A15 Bionic", "Dual Camera", "Ceramic Shield", "MagSafe"],
+                brand: "Apple",
+                rating: 4.6
+            },
+            
+            // Samsung Phones (Enhanced)
+            {
+                id: 6,
+                name: "Samsung Galaxy S24 Ultra",
+                price: 179999,
+                originalPrice: 189999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop&crop=center",
+                description: "Ultimate Samsung flagship with built-in S Pen, 200MP camera, and Galaxy AI features. 6.8\" Dynamic AMOLED display with 120Hz refresh rate and titanium frame.",
+                discount: 5,
+                badge: "FLAGSHIP",
+                features: ["S Pen Built-in", "200MP Camera", "Galaxy AI", "Titanium Frame"],
+                brand: "Samsung",
+                rating: 4.8
+            },
+            {
+                id: 7,
+                name: "Samsung Galaxy S24+",
+                price: 149999,
+                originalPrice: 159999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop&crop=center",
+                description: "Large 6.7\" Samsung flagship with premium features, excellent battery life, and advanced camera system. Perfect for productivity and entertainment.",
+                discount: 6,
+                badge: "POPULAR",
+                features: ["6.7\" Display", "50MP Triple Camera", "Fast Charging", "Premium Build"],
+                brand: "Samsung",
+                rating: 4.7
+            },
+            {
+                id: 8,
+                name: "Samsung Galaxy S24",
+                price: 119999,
+                originalPrice: 129999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop&crop=center",
+                description: "Compact 6.2\" Samsung flagship with flagship performance, AI photography features, and all-day battery in a comfortable size.",
+                discount: 8,
+                badge: "COMPACT",
+                features: ["Compact Size", "AI Photography", "Snapdragon 8 Gen 3", "Wireless Charging"],
+                brand: "Samsung",
+                rating: 4.6
+            },
+            {
+                id: 9,
+                name: "Samsung Galaxy A54",
+                price: 54999,
+                originalPrice: 64999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop&crop=center",
+                description: "Mid-range Samsung with flagship-level camera, beautiful AMOLED display, and excellent value. Perfect for everyday use with premium features.",
+                discount: 15,
+                badge: "BEST VALUE",
+                features: ["50MP OIS Camera", "AMOLED Display", "5000mAh Battery", "Water Resistant"],
+                brand: "Samsung",
+                rating: 4.4
+            },
+            {
+                id: 10,
+                name: "Samsung Galaxy Z Fold 5",
+                price: 299999,
+                originalPrice: 329999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop&crop=center",
+                description: "Revolutionary foldable phone with 7.6\" main display, S Pen support, and multitasking capabilities. The future of smartphones today.",
+                discount: 9,
+                badge: "FOLDABLE",
+                features: ["7.6\" Foldable", "S Pen Support", "Multitasking", "Premium Hinge"],
+                brand: "Samsung",
+                rating: 4.5
+            },
+            
+            // Google Phones
+            {
+                id: 11,
+                name: "Google Pixel 8 Pro",
+                price: 149999,
+                originalPrice: 159999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop&crop=center",
+                description: "Google's flagship with pure Android experience, Tensor G3 chip, and incredible AI photography. Features 6.7\" LTPO display, Magic Eraser, and 7 years of updates.",
+                discount: 6,
+                badge: "AI POWERED",
+                features: ["Tensor G3 Chip", "AI Photography", "7 Years Updates", "Pure Android"],
+                brand: "Google",
+                rating: 4.7
+            },
+            {
+                id: 12,
+                name: "Google Pixel 8",
+                price: 109999,
+                originalPrice: 119999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=400&fit=crop&crop=center",
+                description: "Compact Google phone with flagship AI features, excellent camera, and clean Android experience. Perfect size with powerful performance.",
+                discount: 8,
+                badge: "CLEAN ANDROID",
+                features: ["Compact Design", "AI Features", "Great Camera", "Fast Updates"],
+                brand: "Google",
+                rating: 4.6
+            },
+            
+            // OnePlus Phones
+            {
+                id: 13,
+                name: "OnePlus 12",
+                price: 119999,
+                originalPrice: 129999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop&crop=center",
+                description: "Flagship killer with Snapdragon 8 Gen 3, 100W SuperVOOC charging, and Hasselblad camera system. Premium performance at competitive price.",
+                discount: 8,
+                badge: "FAST CHARGING",
+                features: ["100W Charging", "Snapdragon 8 Gen 3", "Hasselblad Camera", "OxygenOS"],
+                brand: "OnePlus",
+                rating: 4.5
+            },
+            {
+                id: 14,
+                name: "OnePlus Nord 3",
+                price: 49999,
+                originalPrice: 59999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop&crop=center",
+                description: "Mid-range OnePlus with flagship features including 80W fast charging, MediaTek Dimensity 9000, and premium build quality at affordable price.",
+                discount: 17,
+                badge: "GREAT VALUE",
+                features: ["80W Charging", "Dimensity 9000", "Premium Build", "Affordable"],
+                brand: "OnePlus",
+                rating: 4.3
+            },
+            
+            // Xiaomi Phones
+            {
+                id: 15,
+                name: "Xiaomi 14 Ultra",
+                price: 134999,
+                originalPrice: 144999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=400&fit=crop&crop=center",
+                description: "Photography flagship with Leica cameras, 1\" main sensor, and professional photography features. Snapdragon 8 Gen 3 with premium materials.",
+                discount: 7,
+                badge: "CAMERA PRO",
+                features: ["Leica Cameras", "1\" Sensor", "Pro Photography", "Premium Materials"],
+                brand: "Xiaomi",
+                rating: 4.6
+            },
+            {
+                id: 16,
+                name: "Xiaomi Redmi Note 13",
+                price: 29999,
+                originalPrice: 34999,
+                category: "phones",
+                image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=400&fit=crop&crop=center",
+                description: "Budget champion with 5000mAh battery, 108MP camera, and AMOLED display. Incredible value with flagship features at budget price.",
+                discount: 14,
+                badge: "BUDGET KING",
+                features: ["5000mAh Battery", "108MP Camera", "AMOLED Display", "Great Value"],
+                brand: "Xiaomi",
+                rating: 4.2
+            },
+            
+            // MacBooks (Enhanced)
+            {
+                id: 17,
+                name: "MacBook Pro 16\" M3 Max",
+                price: 649999,
+                originalPrice: 699999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center",
+                description: "Ultimate MacBook with M3 Max chip featuring 40-core GPU, 16\" Liquid Retina XDR display with 1000 nits brightness, up to 128GB unified memory, and 22-hour battery life.",
+                discount: 7,
+                badge: "PRO MAX",
+                features: ["M3 Max 40-Core GPU", "16\" XDR Display", "128GB Memory", "22hr Battery"],
+                brand: "Apple",
+                rating: 4.9
+            },
+            {
+                id: 18,
+                name: "MacBook Pro 14\" M3 Pro",
+                price: 399999,
+                originalPrice: 429999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center",
+                description: "Compact pro laptop with M3 Pro chip featuring 18-core GPU, 14\" Liquid Retina XDR display, Thunderbolt 4 ports, and 18-hour battery life.",
+                discount: 7,
+                badge: "PROFESSIONAL",
+                features: ["M3 Pro 18-Core GPU", "14\" XDR Display", "Thunderbolt 4", "18hr Battery"],
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 19,
+                name: "MacBook Air 15\" M3",
+                price: 209999,
+                originalPrice: 224999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center",
+                description: "Large 15.3\" MacBook Air with M3 chip featuring 10-core GPU, fanless design, MagSafe charging, and up to 18 hours battery life.",
+                discount: 7,
+                badge: "LARGE SCREEN",
+                features: ["15.3\" Display", "M3 10-Core GPU", "Fanless Design", "MagSafe Charging"],
+                brand: "Apple",
+                rating: 4.7
+            },
+            {
+                id: 20,
+                name: "MacBook Air 13\" M3",
+                price: 179999,
+                originalPrice: 194999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop&crop=center",
+                description: "Lightweight 13.6\" MacBook Air with M3 chip featuring 8-core GPU, fanless design weighing just 1.24kg, Touch ID, and up to 18 hours battery life.",
+                discount: 8,
+                badge: "BESTSELLER",
+                features: ["M3 8-Core GPU", "1.24kg Weight", "Touch ID", "18hr Battery"],
+                brand: "Apple",
+                rating: 4.6
+            },
+            
+            // Dell Laptops (Enhanced)
+            {
+                id: 21,
+                name: "Dell XPS 15 OLED",
+                price: 289999,
+                originalPrice: 319999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop&crop=center",
+                description: "Premium Windows laptop with 15.6\" 3.5K OLED InfinityEdge display, Intel Core i7-13700H processor, NVIDIA RTX 4060 8GB graphics, 32GB RAM, 1TB SSD.",
+                discount: 9,
+                badge: "OLED PREMIUM",
+                features: ["3.5K OLED Display", "RTX 4060 8GB", "32GB RAM", "Carbon Fiber"],
+                brand: "Dell",
+                rating: 4.7
+            },
+            {
+                id: 22,
+                name: "Dell XPS 13 Plus",
+                price: 199999,
+                originalPrice: 229999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop&crop=center",
+                description: "Ultrabook with 13.4\" 2.8K InfinityEdge display, Intel Core i7-1360P processor, 16GB LPDDR5 RAM, 512GB SSD, and premium CNC-machined aluminum build.",
+                discount: 13,
+                badge: "ULTRABOOK",
+                features: ["2.8K InfinityEdge", "Capacitive Keys", "Haptic Touchpad", "CNC Aluminum"],
+                brand: "Dell",
+                rating: 4.5
+            },
+            {
+                id: 23,
+                name: "Dell Inspiron 15 3000",
+                price: 109999,
+                originalPrice: 134999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop&crop=center",
+                description: "Affordable 15.6\" FHD laptop with Intel Core i5-1235U processor, 8GB DDR4 RAM, 512GB PCIe SSD, Intel Iris Xe graphics, and numeric keypad.",
+                discount: 19,
+                badge: "GREAT VALUE",
+                features: ["Intel Core i5", "ExpressCharge", "Numeric Keypad", "PCIe SSD"],
+                brand: "Dell",
+                rating: 4.2
+            },
+            
+            // HP Laptops (Enhanced)
+            {
+                id: 24,
+                name: "HP Spectre x360 14",
+                price: 244999,
+                originalPrice: 274999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop&crop=center",
+                description: "Premium 2-in-1 convertible with 13.5\" 3K2K OLED touchscreen, Intel Core i7-1355U processor, Intel Iris Xe graphics, 16GB RAM, 1TB SSD.",
+                discount: 11,
+                badge: "2-IN-1 OLED",
+                features: ["3K2K OLED Touch", "360° Hinge", "HP Pen Support", "Gem-Cut Design"],
+                brand: "HP",
+                rating: 4.6
+            },
+            {
+                id: 25,
+                name: "HP Envy 15 Creator",
+                price: 184999,
+                originalPrice: 214999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop&crop=center",
+                description: "Creative laptop with 15.6\" 4K OLED display covering 100% DCI-P3, Intel Core i7-12700H processor, NVIDIA RTX 4050 6GB graphics, 16GB RAM, 1TB SSD.",
+                discount: 14,
+                badge: "CREATOR",
+                features: ["4K OLED 100% DCI-P3", "RTX 4050 6GB", "Delta E < 2", "Creator Optimized"],
+                brand: "HP",
+                rating: 4.5
+            },
+            {
+                id: 26,
+                name: "HP Pavilion 14 Ryzen",
+                price: 94999,
+                originalPrice: 119999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop&crop=center",
+                description: "Budget-friendly 14\" FHD laptop with AMD Ryzen 5 7530U processor, Radeon graphics, 8GB DDR4 RAM, 256GB PCIe SSD, and fast charging.",
+                discount: 21,
+                badge: "STUDENT SPECIAL",
+                features: ["Ryzen 5 7530U", "Fast Charge 45min", "Micro-Edge Display", "Student Friendly"],
+                brand: "HP",
+                rating: 4.1
+            },
+            
+            // Lenovo Laptops (Enhanced)
+            {
+                id: 27,
+                name: "Lenovo ThinkPad X1 Carbon Gen 11",
+                price: 274999,
+                originalPrice: 304999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&h=400&fit=crop&crop=center",
+                description: "Business laptop with legendary ThinkPad keyboard, 14\" 2.8K OLED display, Intel Core i7-1365U vPro processor, 32GB LPDDR5 RAM, 1TB SSD.",
+                discount: 10,
+                badge: "BUSINESS PRO",
+                features: ["2.8K OLED", "vPro Security", "MIL-STD-810H", "TrackPoint"],
+                brand: "Lenovo",
+                rating: 4.8
+            },
+            {
+                id: 28,
+                name: "Lenovo Yoga 9i 2-in-1",
+                price: 214999,
+                originalPrice: 244999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&h=400&fit=crop&crop=center",
+                description: "Premium 2-in-1 with 14\" 4K OLED touchscreen, Intel Core i7-1360P processor, Intel Iris Xe graphics, 16GB RAM, 1TB SSD, leather cover.",
+                discount: 12,
+                badge: "LUXURY OLED",
+                features: ["4K OLED Touch", "Leather Cover", "B&W Soundbar", "Active Pen"],
+                brand: "Lenovo",
+                rating: 4.6
+            },
+            {
+                id: 29,
+                name: "Lenovo IdeaPad 5 Pro",
+                price: 114999,
+                originalPrice: 139999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&h=400&fit=crop&crop=center",
+                description: "Mid-range 16\" 2.5K laptop with AMD Ryzen 7 7735HS processor, Radeon 680M graphics, 16GB DDR5 RAM, 512GB PCIe 4.0 SSD, 120Hz display.",
+                discount: 18,
+                badge: "PERFORMANCE",
+                features: ["16\" 2.5K 120Hz", "Ryzen 7 7735HS", "DDR5 RAM", "Rapid Charge Pro"],
+                brand: "Lenovo",
+                rating: 4.4
+            },
+            
+            // ASUS Laptops (Enhanced)
+            {
+                id: 30,
+                name: "ASUS ROG Zephyrus G16",
+                price: 349999,
+                originalPrice: 399999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=400&fit=crop&crop=center",
+                description: "Gaming powerhouse with 16\" 2.5K 240Hz OLED display, Intel Core i9-13900H processor, NVIDIA RTX 4070 8GB graphics, 32GB DDR5 RAM, 1TB PCIe 4.0 SSD.",
+                discount: 13,
+                badge: "GAMING OLED",
+                features: ["240Hz OLED", "RTX 4070 8GB", "Core i9-13900H", "ROG Nebula Display"],
+                brand: "ASUS",
+                rating: 4.7
+            },
+            {
+                id: 31,
+                name: "ASUS ZenBook 14 OLED",
+                price: 154999,
+                originalPrice: 184999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=400&fit=crop&crop=center",
+                description: "Ultrabook with 14\" 2.8K 90Hz OLED display with 100% DCI-P3 color gamut, Intel Core i7-1360P processor, Intel Iris Xe graphics, 16GB LPDDR5 RAM.",
+                discount: 16,
+                badge: "OLED ULTRA",
+                features: ["2.8K 90Hz OLED", "100% DCI-P3", "NumberPad 2.0", "Harman Kardon"],
+                brand: "ASUS",
+                rating: 4.5
+            },
+            {
+                id: 32,
+                name: "ASUS VivoBook 15 X1504",
+                price: 84999,
+                originalPrice: 109999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=400&fit=crop&crop=center",
+                description: "Affordable 15.6\" FHD laptop with AMD Ryzen 5 7520U processor, Radeon 610M graphics, 8GB DDR5 RAM, 512GB PCIe SSD, modern design with thin bezels.",
+                discount: 23,
+                badge: "BUDGET BEST",
+                features: ["Ryzen 5 7520U", "DDR5 RAM", "SonicMaster Audio", "Fingerprint Login"],
+                brand: "ASUS",
+                rating: 4.0
+            },
+            
+            // Microsoft Surface
+            {
+                id: 33,
+                name: "Microsoft Surface Laptop 5",
+                price: 199999,
+                originalPrice: 229999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=400&fit=crop&crop=center",
+                description: "Premium Windows laptop with 13.5\" PixelSense touchscreen (2256x1504), Intel Core i7-1255U processor, Intel Iris Xe graphics, 16GB LPDDR5x RAM.",
+                discount: 13,
+                badge: "PREMIUM TOUCH",
+                features: ["PixelSense Touch", "Alcantara Keyboard", "Windows Hello", "All-Day Battery"],
+                brand: "Microsoft",
+                rating: 4.4
+            },
+            {
+                id: 34,
+                name: "Microsoft Surface Pro 9",
+                price: 154999,
+                originalPrice: 184999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=400&fit=crop&crop=center",
+                description: "2-in-1 tablet laptop hybrid with 13\" PixelSense Flow touchscreen (2880x1920), Intel Core i5-1235U processor, Intel Iris Xe graphics, 8GB RAM.",
+                discount: 16,
+                badge: "2-IN-1 PRO",
+                features: ["PixelSense Flow", "Detachable Keyboard", "Surface Pen Ready", "Kickstand"],
+                brand: "Microsoft",
+                rating: 4.3
+            },
+            
+            // Acer Laptops
+            {
+                id: 35,
+                name: "Acer Swift 3 SF314",
+                price: 107999,
+                originalPrice: 134999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=400&h=400&fit=crop&crop=center",
+                description: "Lightweight 14\" FHD IPS laptop with Intel Core i5-1235U processor, Intel Iris Xe graphics, 8GB LPDDR5 RAM, 512GB PCIe SSD, aluminum chassis weighing 1.25kg.",
+                discount: 20,
+                badge: "LIGHTWEIGHT PRO",
+                features: ["1.25kg Weight", "Rapid Charge 30min", "11hr Battery", "Aluminum Chassis"],
+                brand: "Acer",
+                rating: 4.2
+            },
+            {
+                id: 36,
+                name: "Acer Predator Helios 300",
+                price: 229999,
+                originalPrice: 259999,
+                category: "laptops",
+                image: "https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=400&h=400&fit=crop&crop=center",
+                description: "Gaming laptop with 15.6\" FHD 144Hz IPS display, Intel Core i7-12700H processor, NVIDIA RTX 4060 8GB graphics, 16GB DDR5 RAM, 1TB PCIe SSD.",
+                discount: 12,
+                badge: "GAMING VALUE",
+                features: ["144Hz IPS", "RTX 4060 8GB", "RGB Keyboard", "Advanced Cooling"],
+                brand: "Acer",
+                rating: 4.3
+            },
+            
+            // Audio Accessories (Enhanced)
+            {
+                id: 37,
+                name: "AirPods Pro 2nd Gen",
+                price: 39999,
+                originalPrice: 44999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop&crop=center",
+                description: "Premium wireless earbuds with H2 chip, Active Noise Cancellation up to 2x better, Transparency mode, Spatial Audio with dynamic head tracking.",
+                discount: 11,
+                badge: "PREMIUM AUDIO",
+                features: ["H2 Chip", "2x Better ANC", "Spatial Audio", "MagSafe Case"],
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 38,
+                name: "Samsung Galaxy Buds2 Pro",
+                price: 29999,
+                originalPrice: 37999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop&crop=center",
+                description: "Premium Samsung wireless earbuds with intelligent Active Noise Cancellation, 360 Audio with head tracking, seamless Galaxy device integration.",
+                discount: 21,
+                badge: "SAMSUNG BEST",
+                features: ["Intelligent ANC", "360 Audio", "Galaxy Integration", "IPX7 Water Resistant"],
+                brand: "Samsung",
+                rating: 4.5
+            },
+            {
+                id: 39,
+                name: "Sony WH-1000XM5",
+                price: 59999,
+                originalPrice: 67999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop&crop=center",
+                description: "Industry-leading noise canceling over-ear headphones with V1 processor, 8 microphones for superior call quality, 30-hour battery life.",
+                discount: 12,
+                badge: "NOISE CANCEL KING",
+                features: ["Industry-Leading ANC", "30hr Battery", "8 Mics", "Hi-Res Audio"],
+                brand: "Sony",
+                rating: 4.6
+            },
+            {
+                id: 40,
+                name: "Bose QuietComfort 45",
+                price: 49999,
+                originalPrice: 59999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop&crop=center",
+                description: "Premium noise-canceling headphones with legendary Bose ANC, 24-hour battery life, and comfortable over-ear design for all-day listening.",
+                discount: 17,
+                badge: "COMFORT KING",
+                features: ["Legendary Bose ANC", "24hr Battery", "Ultra Comfortable", "Premium Audio"],
+                brand: "Bose",
+                rating: 4.5
+            },
+            {
+                id: 41,
+                name: "JBL Charge 5",
+                price: 19999,
+                originalPrice: 24999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop&crop=center",
+                description: "Portable Bluetooth speaker with powerful JBL Pro Sound, 20-hour playtime, IP67 waterproof rating, and built-in powerbank functionality.",
+                discount: 20,
+                badge: "PARTY SPEAKER",
+                features: ["JBL Pro Sound", "20hr Playtime", "IP67 Waterproof", "Powerbank"],
+                brand: "JBL",
+                rating: 4.4
+            },
+            
+            // Smartwatches & Wearables
+            {
+                id: 42,
+                name: "Apple Watch Series 9 GPS",
+                price: 64999,
+                originalPrice: 72999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&h=400&fit=crop&crop=center",
+                description: "Advanced smartwatch with S9 SiP chip, 45mm always-on Retina display up to 2000 nits brightness, Double Tap gesture, comprehensive health tracking.",
+                discount: 11,
+                badge: "HEALTH TECH",
+                features: ["S9 Chip", "Double Tap", "ECG & Blood O2", "Crash Detection"],
+                brand: "Apple",
+                rating: 4.7
+            },
+            {
+                id: 43,
+                name: "Samsung Galaxy Watch 6",
+                price: 44999,
+                originalPrice: 54999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&h=400&fit=crop&crop=center",
+                description: "Premium Android smartwatch with advanced health monitoring, GPS tracking, sleep analysis, and seamless Galaxy ecosystem integration.",
+                discount: 18,
+                badge: "ANDROID BEST",
+                features: ["Advanced Health", "GPS Tracking", "Sleep Analysis", "Galaxy Integration"],
+                brand: "Samsung",
+                rating: 4.4
+            },
+            {
+                id: 44,
+                name: "Garmin Forerunner 955",
+                price: 79999,
+                originalPrice: 89999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&h=400&fit=crop&crop=center",
+                description: "Professional GPS running watch with advanced training metrics, multi-band GPS, 15-day battery life, and comprehensive sports tracking.",
+                discount: 11,
+                badge: "SPORTS PRO",
+                features: ["Multi-band GPS", "15-day Battery", "Training Metrics", "Sports Tracking"],
+                brand: "Garmin",
+                rating: 4.6
+            },
+            
+            // Gaming Consoles & Accessories
+            {
+                id: 45,
+                name: "PlayStation 5",
+                price: 89999,
+                originalPrice: 99999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=400&fit=crop&crop=center",
+                description: "Next-gen gaming console with custom SSD, ray tracing, 3D audio, DualSense controller with haptic feedback, and 4K gaming at 120fps.",
+                discount: 10,
+                badge: "NEXT-GEN",
+                features: ["Custom SSD", "Ray Tracing", "3D Audio", "DualSense Controller"],
+                brand: "Sony",
+                rating: 4.8
+            },
+            {
+                id: 46,
+                name: "Xbox Series X",
+                price: 84999,
+                originalPrice: 94999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=400&h=400&fit=crop&crop=center",
+                description: "Most powerful Xbox ever with 12 teraflops GPU, 1TB custom SSD, 4K gaming at 120fps, Smart Delivery, and backward compatibility.",
+                discount: 11,
+                badge: "MOST POWERFUL",
+                features: ["12 Teraflops GPU", "1TB Custom SSD", "4K 120fps", "Smart Delivery"],
+                brand: "Microsoft",
+                rating: 4.7
+            },
+            {
+                id: 47,
+                name: "Nintendo Switch OLED",
+                price: 54999,
+                originalPrice: 64999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center",
+                description: "Hybrid gaming console with 7\" OLED screen, enhanced audio, 64GB storage, improved kickstand, and dock with wired LAN port.",
+                discount: 15,
+                badge: "OLED UPGRADE",
+                features: ["7\" OLED Screen", "Enhanced Audio", "64GB Storage", "Improved Kickstand"],
+                brand: "Nintendo",
+                rating: 4.6
+            },
+            {
+                id: 48,
+                name: "Steam Deck 512GB",
+                price: 119999,
+                originalPrice: 134999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center",
+                description: "Handheld PC gaming device with AMD APU, 7\" touchscreen, 512GB NVMe SSD, and access to entire Steam library on the go.",
+                discount: 11,
+                badge: "PC HANDHELD",
+                features: ["AMD APU", "7\" Touchscreen", "512GB NVMe", "Steam Library"],
+                brand: "Valve",
+                rating: 4.5
+            },
+            {
+                id: 49,
+                name: "Razer DeathAdder V3 Pro",
+                price: 24999,
+                originalPrice: 29999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center",
+                description: "Professional wireless gaming mouse with Focus Pro 30K sensor, 90-hour battery life, HyperSpeed wireless, and ergonomic design.",
+                discount: 17,
+                badge: "PRO GAMING",
+                features: ["Focus Pro 30K", "90hr Battery", "HyperSpeed Wireless", "Ergonomic"],
+                brand: "Razer",
+                rating: 4.6
+            },
+            {
+                id: 50,
+                name: "Logitech G Pro X Superlight",
+                price: 22999,
+                originalPrice: 27999,
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center",
+                description: "Ultra-lightweight wireless gaming mouse weighing under 63g, HERO 25K sensor, 70-hour battery, and LIGHTSPEED wireless technology.",
+                discount: 18,
+                badge: "ULTRA LIGHT",
+                features: ["Under 63g Weight", "HERO 25K Sensor", "70hr Battery", "LIGHTSPEED"],
+                brand: "Logitech",
+                rating: 4.7
+            },
+            
+            // Smart Home Devices
+            {
+                id: 51,
+                name: "Amazon Echo Dot (5th Gen)",
+                price: 9999,
+                originalPrice: 12999,
+                category: "smart-home",
+                image: "https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&h=400&fit=crop&crop=center",
+                description: "Compact smart speaker with Alexa, improved audio quality, temperature sensor, and smart home hub capabilities for voice control.",
+                discount: 23,
+                badge: "SMART ASSISTANT",
+                features: ["Alexa Built-in", "Improved Audio", "Temperature Sensor", "Smart Hub"],
+                brand: "Amazon",
+                rating: 4.3
+            },
+            {
+                id: 52,
+                name: "Google Nest Hub (2nd Gen)",
+                price: 17999,
+                originalPrice: 21999,
+                category: "smart-home",
+                image: "https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&h=400&fit=crop&crop=center",
+                description: "Smart display with 7\" screen, Google Assistant, sleep sensing, smart home control, and entertainment streaming capabilities.",
+                discount: 18,
+                badge: "SMART DISPLAY",
+                features: ["7\" Smart Display", "Google Assistant", "Sleep Sensing", "Smart Control"],
+                brand: "Google",
+                rating: 4.4
+            },
+            {
+                id: 53,
+                name: "Philips Hue White & Color Starter Kit",
+                price: 34999,
+                originalPrice: 42999,
+                category: "smart-home",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&crop=center",
+                description: "Smart lighting system with 3 color bulbs, Hue Bridge, dimmer switch, and app control for 16 million colors and scheduling.",
+                discount: 19,
+                badge: "SMART LIGHTING",
+                features: ["16M Colors", "App Control", "Voice Control", "Scheduling"],
+                brand: "Philips",
+                rating: 4.5
+            },
+            {
+                id: 54,
+                name: "Ring Video Doorbell 4",
+                price: 29999,
+                originalPrice: 36999,
+                category: "smart-home",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&crop=center",
+                description: "Smart doorbell with 1080p HD video, improved motion detection, two-way talk, and enhanced WiFi connectivity for home security.",
+                discount: 19,
+                badge: "HOME SECURITY",
+                features: ["1080p HD Video", "Motion Detection", "Two-way Talk", "Enhanced WiFi"],
+                brand: "Ring",
+                rating: 4.2
+            },
+            {
+                id: 55,
+                name: "Nest Thermostat",
+                price: 44999,
+                originalPrice: 54999,
+                category: "smart-home",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&crop=center",
+                description: "Smart thermostat with energy-saving features, remote control via app, learning capabilities, and integration with Google Assistant.",
+                discount: 18,
+                badge: "ENERGY SAVER",
+                features: ["Energy Saving", "Remote Control", "Learning AI", "Google Integration"],
+                brand: "Google",
+                rating: 4.4
+            },
+            
+            // Cameras & Photography
+            {
+                id: 56,
+                name: "Canon EOS R6 Mark II",
+                price: 449999,
+                originalPrice: 499999,
+                category: "cameras",
+                image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=400&fit=crop&crop=center",
+                description: "Full-frame mirrorless camera with 24.2MP sensor, 40fps burst, 6K video recording, in-body stabilization, and dual pixel autofocus.",
+                discount: 10,
+                badge: "PROFESSIONAL",
+                features: ["24.2MP Full-Frame", "40fps Burst", "6K Video", "In-Body Stabilization"],
+                brand: "Canon",
+                rating: 4.8
+            },
+            {
+                id: 57,
+                name: "Sony Alpha A7 IV",
+                price: 424999,
+                originalPrice: 474999,
+                category: "cameras",
+                image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=400&fit=crop&crop=center",
+                description: "Versatile full-frame mirrorless camera with 33MP sensor, 4K 60p video, real-time tracking, and professional video features.",
+                discount: 11,
+                badge: "HYBRID BEAST",
+                features: ["33MP Full-Frame", "4K 60p Video", "Real-time Tracking", "Pro Video"],
+                brand: "Sony",
+                rating: 4.7
+            },
+            {
+                id: 58,
+                name: "Fujifilm X-T5",
+                price: 299999,
+                originalPrice: 334999,
+                category: "cameras",
+                image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=400&fit=crop&crop=center",
+                description: "APS-C mirrorless camera with 40.2MP X-Trans sensor, film simulation modes, 6.2K video, and classic design with modern features.",
+                discount: 10,
+                badge: "FILM SIMULATION",
+                features: ["40.2MP X-Trans", "Film Simulation", "6.2K Video", "Classic Design"],
+                brand: "Fujifilm",
+                rating: 4.6
+            },
+            {
+                id: 59,
+                name: "GoPro Hero 12 Black",
+                price: 74999,
+                originalPrice: 84999,
+                category: "cameras",
+                image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=400&fit=crop&crop=center",
+                description: "Action camera with 5.3K video, HyperSmooth 6.0 stabilization, waterproof design, and enhanced low-light performance for adventures.",
+                discount: 12,
+                badge: "ACTION CAM",
+                features: ["5.3K Video", "HyperSmooth 6.0", "Waterproof", "Low-light Enhanced"],
+                brand: "GoPro",
+                rating: 4.5
+            },
+            {
+                id: 60,
+                name: "DJI Mini 4 Pro",
+                price: 149999,
+                originalPrice: 169999,
+                category: "cameras",
+                image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&h=400&fit=crop&crop=center",
+                description: "Compact drone with 4K/60fps camera, 3-axis gimbal, 34-minute flight time, omnidirectional obstacle sensing, and ActiveTrack 360°.",
+                discount: 12,
+                badge: "DRONE PRO",
+                features: ["4K/60fps Camera", "3-axis Gimbal", "34min Flight", "Obstacle Sensing"],
+                brand: "DJI",
+                rating: 4.6
+            },
+            
+            // Tablets
+            {
+                id: 61,
+                name: "iPad Pro 12.9\" M2",
+                price: 199999,
+                originalPrice: 224999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop&crop=center",
+                description: "Professional tablet with M2 chip, 12.9\" Liquid Retina XDR display, Apple Pencil support, and desktop-class performance for creative work.",
+                discount: 11,
+                badge: "PRO TABLET",
+                features: ["M2 Chip", "12.9\" XDR Display", "Apple Pencil", "Desktop Performance"],
+                brand: "Apple",
+                rating: 4.8
+            },
+            {
+                id: 62,
+                name: "Samsung Galaxy Tab S9 Ultra",
+                price: 179999,
+                originalPrice: 199999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop&crop=center",
+                description: "Large 14.6\" Android tablet with S Pen included, Snapdragon 8 Gen 2 processor, AMOLED display, and DeX mode for productivity.",
+                discount: 10,
+                badge: "ANDROID PRO",
+                features: ["14.6\" AMOLED", "S Pen Included", "Snapdragon 8 Gen 2", "DeX Mode"],
+                brand: "Samsung",
+                rating: 4.6
+            },
+            {
+                id: 63,
+                name: "iPad Air 5th Gen",
+                price: 109999,
+                originalPrice: 124999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop&crop=center",
+                description: "Versatile tablet with M1 chip, 10.9\" Liquid Retina display, Apple Pencil support, and perfect balance of performance and portability.",
+                discount: 12,
+                badge: "VERSATILE",
+                features: ["M1 Chip", "10.9\" Liquid Retina", "Apple Pencil", "All-Day Battery"],
+                brand: "Apple",
+                rating: 4.7
+            },
+            
+            // Monitors & Displays
+            {
+                id: 64,
+                name: "LG UltraGear 27GP950-B",
+                price: 89999,
+                originalPrice: 104999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop&crop=center",
+                description: "27\" 4K gaming monitor with 144Hz refresh rate, 1ms response time, HDMI 2.1, G-Sync compatible, and HDR600 for immersive gaming.",
+                discount: 14,
+                badge: "4K GAMING",
+                features: ["27\" 4K 144Hz", "1ms Response", "HDMI 2.1", "G-Sync Compatible"],
+                brand: "LG",
+                rating: 4.6
+            },
+            {
+                id: 65,
+                name: "Dell UltraSharp U2723QE",
+                price: 94999,
+                originalPrice: 109999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop&crop=center",
+                description: "27\" 4K professional monitor with IPS Black technology, 99% sRGB coverage, USB-C hub, and height-adjustable stand for productivity.",
+                discount: 14,
+                badge: "PROFESSIONAL",
+                features: ["27\" 4K IPS Black", "99% sRGB", "USB-C Hub", "Height Adjustable"],
+                brand: "Dell",
+                rating: 4.5
+            },
+            {
+                id: 66,
+                name: "Samsung Odyssey G7 32\"",
+                price: 119999,
+                originalPrice: 139999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop&crop=center",
+                description: "32\" curved gaming monitor with 240Hz refresh rate, 1ms response time, QLED technology, and 1000R curvature for immersive gaming.",
+                discount: 14,
+                badge: "CURVED GAMING",
+                features: ["32\" Curved QLED", "240Hz Refresh", "1ms Response", "1000R Curvature"],
+                brand: "Samsung",
+                rating: 4.7
+            },
+            
+            // Storage & Memory
+            {
+                id: 67,
+                name: "Samsung 980 PRO 2TB NVMe SSD",
+                price: 34999,
+                originalPrice: 42999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=400&fit=crop&crop=center",
+                description: "High-performance NVMe SSD with 7,000 MB/s read speeds, PCIe 4.0 interface, and advanced thermal management for gaming and creative work.",
+                discount: 19,
+                badge: "SPEED DEMON",
+                features: ["7,000 MB/s Read", "PCIe 4.0", "2TB Capacity", "Thermal Management"],
+                brand: "Samsung",
+                rating: 4.7
+            },
+            {
+                id: 68,
+                name: "WD Black SN850X 1TB",
+                price: 24999,
+                originalPrice: 29999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=400&fit=crop&crop=center",
+                description: "Gaming-focused NVMe SSD with 7,300 MB/s read speeds, Game Mode 2.0, and optimized performance for PlayStation 5 and PC gaming.",
+                discount: 17,
+                badge: "GAMING SSD",
+                features: ["7,300 MB/s Read", "Game Mode 2.0", "PS5 Compatible", "1TB Capacity"],
+                brand: "Western Digital",
+                rating: 4.6
+            },
+            {
+                id: 69,
+                name: "Corsair Vengeance LPX 32GB DDR4",
+                price: 19999,
+                originalPrice: 24999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=400&fit=crop&crop=center",
+                description: "High-performance DDR4 memory kit with 3200MHz speed, low-profile design, and optimized for Intel and AMD platforms.",
+                discount: 20,
+                badge: "HIGH PERFORMANCE",
+                features: ["32GB DDR4", "3200MHz Speed", "Low Profile", "Intel/AMD Compatible"],
+                brand: "Corsair",
+                rating: 4.5
+            },
+            
+            // Power & Charging
+            {
+                id: 70,
+                name: "Anker PowerCore 26800mAh",
+                price: 12999,
+                originalPrice: 16999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1609592806596-7c8e9e2c5b5e?w=400&h=400&fit=crop&crop=center",
+                description: "High-capacity portable charger with 26800mAh battery, 3 USB ports, PowerIQ technology, and ability to charge phones 6+ times.",
+                discount: 24,
+                badge: "POWER BANK",
+                features: ["26800mAh Capacity", "3 USB Ports", "PowerIQ Tech", "6+ Phone Charges"],
+                brand: "Anker",
+                rating: 4.4
+            },
+            {
+                id: 71,
+                name: "Apple MagSafe Charger",
+                price: 7999,
+                originalPrice: 9999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1609592806596-7c8e9e2c5b5e?w=400&h=400&fit=crop&crop=center",
+                description: "Wireless charging pad with magnetic alignment for iPhone 12 and later, 15W fast charging, and premium build quality.",
+                discount: 20,
+                badge: "MAGSAFE",
+                features: ["Magnetic Alignment", "15W Fast Charging", "iPhone Compatible", "Premium Build"],
+                brand: "Apple",
+                rating: 4.3
+            },
+            {
+                id: 72,
+                name: "Samsung 45W Super Fast Charger",
+                price: 5999,
+                originalPrice: 7999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1609592806596-7c8e9e2c5b5e?w=400&h=400&fit=crop&crop=center",
+                description: "Fast charging adapter with 45W power delivery, USB-C PD 3.0, compact design, and compatibility with Samsung Galaxy devices.",
+                discount: 25,
+                badge: "SUPER FAST",
+                features: ["45W Power Delivery", "USB-C PD 3.0", "Compact Design", "Galaxy Compatible"],
+                brand: "Samsung",
+                rating: 4.2
+            },
+            
+            // Networking & Connectivity
+            {
+                id: 73,
+                name: "ASUS AX6000 WiFi 6 Router",
+                price: 44999,
+                originalPrice: 54999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400&h=400&fit=crop&crop=center",
+                description: "High-performance WiFi 6 router with 6000 Mbps speeds, 8 antennas, AiMesh support, and advanced security features for large homes.",
+                discount: 18,
+                badge: "WIFI 6 PRO",
+                features: ["6000 Mbps WiFi 6", "8 Antennas", "AiMesh Support", "Advanced Security"],
+                brand: "ASUS",
+                rating: 4.6
+            },
+            {
+                id: 74,
+                name: "TP-Link Archer AX73",
+                price: 24999,
+                originalPrice: 29999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400&h=400&fit=crop&crop=center",
+                description: "WiFi 6 router with 5400 Mbps speeds, OneMesh support, advanced security, and easy setup for home and office use.",
+                discount: 17,
+                badge: "WIFI 6",
+                features: ["5400 Mbps WiFi 6", "OneMesh Support", "Advanced Security", "Easy Setup"],
+                brand: "TP-Link",
+                rating: 4.4
+            },
+            
+            // Cases & Protection
+            {
+                id: 75,
+                name: "Peak Design Everyday Backpack 30L",
+                price: 39999,
+                originalPrice: 47999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop&crop=center",
+                description: "Premium camera backpack with modular design, weatherproof construction, laptop compartment, and innovative access points.",
+                discount: 17,
+                badge: "CAMERA BAG",
+                features: ["Modular Design", "Weatherproof", "Laptop Compartment", "Innovative Access"],
+                brand: "Peak Design",
+                rating: 4.7
+            },
+            {
+                id: 76,
+                name: "Apple Leather Case iPhone 15 Pro",
+                price: 8999,
+                originalPrice: 11999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop&crop=center",
+                description: "Premium leather case with MagSafe compatibility, precise cutouts, and develops natural patina over time for iPhone 15 Pro.",
+                discount: 25,
+                badge: "PREMIUM CASE",
+                features: ["Premium Leather", "MagSafe Compatible", "Precise Cutouts", "Natural Patina"],
+                brand: "Apple",
+                rating: 4.5
+            },
+            
+            // Keyboards & Input Devices
+            {
+                id: 77,
+                name: "Logitech MX Master 3S",
+                price: 17999,
+                originalPrice: 21999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop&crop=center",
+                description: "Advanced wireless mouse with 8K DPI sensor, quiet clicks, USB-C charging, and multi-device connectivity for productivity.",
+                discount: 18,
+                badge: "PRODUCTIVITY",
+                features: ["8K DPI Sensor", "Quiet Clicks", "USB-C Charging", "Multi-device"],
+                brand: "Logitech",
+                rating: 4.6
+            },
+            {
+                id: 78,
+                name: "Apple Magic Keyboard",
+                price: 19999,
+                originalPrice: 24999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop&crop=center",
+                description: "Wireless keyboard with scissor mechanism, numeric keypad, rechargeable battery, and seamless Mac integration.",
+                discount: 20,
+                badge: "MAGIC KEYBOARD",
+                features: ["Scissor Mechanism", "Numeric Keypad", "Rechargeable", "Mac Integration"],
+                brand: "Apple",
+                rating: 4.4
+            },
+            {
+                id: 79,
+                name: "Keychron K8 Mechanical Keyboard",
+                price: 14999,
+                originalPrice: 18999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop&crop=center",
+                description: "Wireless mechanical keyboard with hot-swappable switches, RGB backlighting, and compatibility with Mac and Windows.",
+                discount: 21,
+                badge: "MECHANICAL",
+                features: ["Hot-swappable Switches", "RGB Backlighting", "Wireless", "Mac/Windows"],
+                brand: "Keychron",
+                rating: 4.5
+            },
+            
+            // Final Product
+            {
+                id: 80,
+                name: "Anker Nebula Capsule II",
+                price: 79999,
+                originalPrice: 94999,
+                category: "accessories",
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center",
+                description: "Portable smart projector with Android TV, 720p resolution, 200 ANSI lumens, 360° speaker, and 3-hour battery life.",
+                discount: 16,
+                badge: "PORTABLE PROJECTOR",
+                features: ["Android TV Built-in", "720p Resolution", "360° Speaker", "3hr Battery"],
+                brand: "Anker",
+                rating: 4.3
+            }
+        ];
+
+        let cart = [];
+        let wishlist = [];
+        let currentFilter = 'all';
+        let currentSort = 'default';
+        let displayedProducts = 16;
+        let currentUser = null;
+
+        // Initialize the page with enhanced animations
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateCartUI();
+            updateWishlistUI();
+            checkAuthStatus();
+            setupAuthEventListeners();
+            setupSearchFunctionality();
+            setupSortFunctionality();
+            setupScrollAnimations();
+            setupStaggeredAnimations();
+        });
+
+        // Enhanced scroll animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Staggered animations for product cards
+        function setupStaggeredAnimations() {
+            const staggerElements = document.querySelectorAll('.stagger-animation');
+            staggerElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+                el.style.transform = 'translateY(30px)';
+            });
+        }
+
+        // Enhanced search functionality with animations
+        function setupSearchFunctionality() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            let searchTimeout;
+
+            searchInput.addEventListener('input', function(e) {
+                clearTimeout(searchTimeout);
+                const query = e.target.value.trim().toLowerCase();
+                
+                if (query.length < 2) {
+                    searchResults.classList.add('hidden');
+                    return;
+                }
+
+                // Add loading animation
+                searchResults.innerHTML = '<div class="p-4 text-center"><div class="loading-dots">Searching...</div></div>';
+                searchResults.classList.remove('hidden');
+
+                searchTimeout = setTimeout(() => {
+                    const results = products.filter(product => 
+                        product.name.toLowerCase().includes(query) ||
+                        product.description.toLowerCase().includes(query) ||
+                        product.brand.toLowerCase().includes(query) ||
+                        product.category.toLowerCase().includes(query) ||
+                        product.features.some(feature => feature.toLowerCase().includes(query))
+                    ).slice(0, 8);
+
+                    if (results.length > 0) {
+                        searchResults.innerHTML = results.map((product, index) => `
+                            <div class="p-4 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0 stagger-animation" 
+                                 style="animation-delay: ${index * 0.05}s;" 
+                                 onclick="selectSearchResult(${product.id})">
+                                <div class="flex items-center space-x-3">
+                                    <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded-lg hover-lift" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-gray-800">${highlightSearchTerm(product.name, query)}</h4>
+                                        <p class="text-sm text-gray-600">${product.brand} • KSh ${product.price.toLocaleString()}</p>
+                                        <div class="flex items-center space-x-1 mt-1">
+                                            <span class="text-yellow-400">⭐</span>
+                                            <span class="text-xs text-gray-500">${product.rating}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                        searchResults.classList.remove('hidden');
+                    } else {
+                        searchResults.innerHTML = '<div class="p-4 text-center text-gray-500 bounce-in">No products found</div>';
+                        searchResults.classList.remove('hidden');
+                    }
+                }, 300);
+            });
+
+            // Hide search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+        }
+
+        function highlightSearchTerm(text, term) {
+            const regex = new RegExp(`(${term})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function selectSearchResult(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                // Scroll to products section and highlight the product
+                document.getElementById('products').scrollIntoView({behavior: 'smooth'});
+                document.getElementById('searchResults').classList.add('hidden');
+                document.getElementById('searchInput').value = '';
+                
+                // Filter to show the product's category
+                currentFilter = product.category;
+                displayProducts();
+                updateFilterButtons();
+                
+                // Highlight the product briefly with enhanced animation
+                setTimeout(() => {
+                    const productElement = document.querySelector(`[data-product-id="${productId}"]`);
+                    if (productElement) {
+                        productElement.classList.add('ring-4', 'ring-blue-400', 'pulse-glow');
+                        productElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => {
+                            productElement.classList.remove('ring-4', 'ring-blue-400', 'pulse-glow');
+                        }, 3000);
+                    }
+                }, 500);
+            }
+        }
+
+        // Sort functionality
+        function setupSortFunctionality() {
+            document.getElementById('sortSelect').addEventListener('change', function(e) {
+                currentSort = e.target.value;
+                displayProducts();
+            });
+        }
+
+        function sortProducts(products) {
+            switch (currentSort) {
+                case 'price-low':
+                    return [...products].sort((a, b) => a.price - b.price);
+                case 'price-high':
+                    return [...products].sort((a, b) => b.price - a.price);
+                case 'name':
+                    return [...products].sort((a, b) => a.name.localeCompare(b.name));
+                case 'discount':
+                    return [...products].sort((a, b) => (b.discount || 0) - (a.discount || 0));
+                default:
+                    return products;
+            }
+        }
+
+        // Enhanced display products function with animations
+        function displayProducts() {
+            const productGrid = document.getElementById('productGrid');
+            const productCount = document.getElementById('productCount');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            let filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(product => product.category === currentFilter);
+            
+            filteredProducts = sortProducts(filteredProducts);
+            productCount.textContent = filteredProducts.length;
+            
+            const productsToShow = filteredProducts.slice(0, displayedProducts);
+            
+            productGrid.innerHTML = productsToShow.map((product, index) => `
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl relative stagger-animation" 
+                     data-product-id="${product.id}" 
+                     style="animation-delay: ${index * 0.05}s;">
+                    ${product.badge ? `
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg bounce-in rainbow-border">
+                                ${product.badge}
+                            </span>
+                        </div>
+                    ` : ''}
+                    ${product.discount ? `
+                        <div class="absolute top-4 right-4 z-10">
+                            <span class="bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg wiggle">
+                                -${product.discount}% OFF
+                            </span>
+                        </div>
+                    ` : ''}
+                    
+                    <!-- Wishlist Button -->
+                    <button onclick="toggleWishlist(${product.id})" class="absolute top-4 right-16 z-10 bg-white/80 backdrop-blur-sm rounded-full p-2 hover:bg-white transition-all shadow-lg hover-lift">
+                        <span class="text-lg ${wishlist.find(item => item.id === product.id) ? 'text-red-500 heartbeat' : 'text-gray-400'}">${wishlist.find(item => item.id === product.id) ? '❤️' : '🤍'}</span>
+                    </button>
+                    
+                    <div class="p-6 text-center">
+                        <div class="mb-6">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover rounded-xl mx-auto shadow-md hover-lift" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <span class="text-sm text-gray-500 font-medium">${product.brand}</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 font-poppins line-clamp-2">${product.name}</h3>
+                        
+                        <div class="flex items-center justify-center mb-3">
+                            <div class="flex items-center space-x-1">
+                                <span class="text-yellow-400 floating">⭐</span>
+                                <span class="text-sm text-gray-600">${product.rating}</span>
+                                <span class="text-xs text-gray-400">(${Math.floor(Math.random() * 500) + 50} reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed line-clamp-3">${product.description}</p>
+                        
+                        ${product.features ? `
+                            <div class="flex flex-wrap justify-center gap-2 mb-4">
+                                ${product.features.slice(0, 2).map((feature, idx) => `
+                                    <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium stagger-animation" style="animation-delay: ${idx * 0.1}s;">${feature}</span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="mb-6">
+                            ${product.originalPrice ? `
+                                <div class="text-sm text-gray-500 line-through mb-1 font-medium">KSh ${product.originalPrice.toLocaleString()}</div>
+                            ` : ''}
+                            <div class="text-2xl font-bold gradient-text font-poppins">KSh ${product.price.toLocaleString()}</div>
+                            ${product.discount ? `
+                                <div class="text-sm text-green-600 font-semibold">Save KSh ${(product.originalPrice - product.price).toLocaleString()}</div>
+                            ` : ''}
+                        </div>
+                        
+                        <button onclick="addToCart(${product.id})" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 glow-on-hover">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Show/hide load more button
+            if (filteredProducts.length > displayedProducts) {
+                loadMoreBtn.classList.remove('hidden');
+            } else {
+                loadMoreBtn.classList.add('hidden');
+            }
+
+            // Re-setup staggered animations for new products
+            setupStaggeredAnimations();
+        }
+
+        // Load more functionality with animation
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            displayedProducts += 12;
+            displayProducts();
+            
+            // Add loading animation to button
+            const btn = this;
+            btn.classList.add('loading-dots');
+            setTimeout(() => {
+                btn.classList.remove('loading-dots');
+            }, 500);
+        });
+
+        // Enhanced filter products with animations
+        function filterProducts(category) {
+            currentFilter = category;
+            displayedProducts = 16; // Reset displayed products
+            displayProducts();
+            updateFilterButtons();
+            
+            // Add animation to product grid
+            const productGrid = document.getElementById('productGrid');
+            productGrid.classList.add('fade-in');
+            setTimeout(() => {
+                productGrid.classList.remove('fade-in');
+            }, 800);
+        }
+
+        function updateFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-blue-600', 'to-purple-600', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+            });
+            
+            const activeBtn = event ? event.target : document.querySelector(`[onclick="filterProducts('${currentFilter}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-purple-600', 'text-white');
+                activeBtn.classList.add('pulse-glow');
+                setTimeout(() => {
+                    activeBtn.classList.remove('pulse-glow');
+                }, 1000);
+            }
+        }
+
+        // Enhanced wishlist functionality with animations
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingIndex = wishlist.findIndex(item => item.id === productId);
+
+            if (existingIndex > -1) {
+                wishlist.splice(existingIndex, 1);
+                showSuccessMessage('Removed from wishlist!', '💔');
+            } else {
+                wishlist.push(product);
+                showSuccessMessage('Added to wishlist!', '❤️');
+            }
+
+            updateWishlistUI();
+            displayProducts(); // Refresh to update heart icons
+        }
+
+        function updateWishlistUI() {
+            const wishlistCount = document.getElementById('wishlistCount');
+            if (wishlist.length > 0) {
+                wishlistCount.textContent = wishlist.length;
+                wishlistCount.classList.remove('hidden');
+                wishlistCount.classList.add('bounce-in');
+            } else {
+                wishlistCount.classList.add('hidden');
+            }
+            updateWishlistModal();
+        }
+
+        function updateWishlistModal() {
+            const wishlistItems = document.getElementById('wishlistItems');
+            
+            if (wishlist.length === 0) {
+                wishlistItems.innerHTML = '<div class="text-center py-8 bounce-in"><p class="text-gray-500 text-lg">Your wishlist is empty</p><p class="text-gray-400 text-sm mt-2">Add products you love to keep track of them!</p></div>';
+            } else {
+                wishlistItems.innerHTML = wishlist.map((item, index) => `
+                    <div class="flex items-center justify-between border-b pb-4 stagger-animation" style="animation-delay: ${index * 0.1}s;">
+                        <div class="flex items-center space-x-4">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg hover-lift" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                            <div>
+                                <h4 class="font-medium text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-600">${item.brand}</p>
+                                <p class="text-lg font-bold text-blue-600">KSh ${item.price.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="addToCart(${item.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm glow-on-hover">
+                                Add to Cart
+                            </button>
+                            <button onclick="toggleWishlist(${item.id})" class="text-red-500 hover:text-red-700 text-xl hover-lift">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Wishlist modal controls
+        document.getElementById('wishlistBtn').addEventListener('click', function() {
+            document.getElementById('wishlistModal').classList.remove('hidden');
+            this.classList.add('wiggle');
+            setTimeout(() => {
+                this.classList.remove('wiggle');
+            }, 600);
+        });
+
+        document.getElementById('closeWishlist').addEventListener('click', function() {
+            document.getElementById('wishlistModal').classList.add('hidden');
+        });
+
+        // Enhanced add to cart with animations
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+
+            updateCartUI();
+            showSuccessMessage('Added to cart successfully!', '🛒');
+            
+            // Enhanced cart button animation
+            const cartBtn = document.getElementById('cartBtn');
+            cartBtn.classList.add('cart-bounce', 'pulse-glow');
+            setTimeout(() => {
+                cartBtn.classList.remove('cart-bounce', 'pulse-glow');
+            }, 600);
+        }
+
+        // Enhanced cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            updateCartModal();
+        }
+
+        function updateCartModal() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+            const cartItemCount = document.getElementById('cartItemCount');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="text-center py-8 bounce-in"><p class="text-gray-500 text-lg">Your cart is empty</p><p class="text-gray-400 text-sm mt-2">Add some amazing products to get started!</p></div>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="flex items-center justify-between border-b pb-4 stagger-animation" style="animation-delay: ${index * 0.1}s;">
+                        <div class="flex items-center space-x-4">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg hover-lift" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                            <div>
+                                <h4 class="font-medium text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-600">${item.brand}</p>
+                                <p class="text-sm text-gray-600">KSh ${item.price.toLocaleString()} x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors hover-lift">-</button>
+                            <span class="w-8 text-center font-medium">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors hover-lift">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-2 text-lg hover-lift">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            cartTotal.textContent = total.toLocaleString();
+            checkoutTotal.textContent = total.toLocaleString();
+            
+            // Update cart item count in checkout modal
+            if (cartItemCount) {
+                cartItemCount.textContent = totalItems;
+            }
+        }
+
+        // Clear cart functionality with animation
+        document.getElementById('clearCartBtn').addEventListener('click', function() {
+            if (cart.length > 0) {
+                cart = [];
+                updateCartUI();
+                showSuccessMessage('Cart cleared!', '🗑️');
+                this.classList.add('shake');
+                setTimeout(() => {
+                    this.classList.remove('shake');
+                }, 600);
+            }
+        });
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showSuccessMessage('Item removed from cart!', '🗑️');
+        }
+
+        // Enhanced success message with custom icons and animations
+        function showSuccessMessage(customMessage = '✓ Added to cart successfully!', icon = '✓') {
+            const message = document.getElementById('successMessage');
+            message.querySelector('span:first-child').textContent = icon;
+            message.querySelector('span:last-child').textContent = customMessage;
+            message.classList.remove('hidden');
+            message.classList.add('bounce-in');
+            message.style.transform = 'translateX(100%)';
+            
+            setTimeout(() => {
+                message.style.transform = 'translateX(0)';
+            }, 10);
+            
+            setTimeout(() => {
+                message.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    message.classList.add('hidden');
+                    message.classList.remove('bounce-in');
+                }, 300);
+            }, 3000);
+        }
+
+        // Authentication system (enhanced with animations)
+        function checkAuthStatus() {
+            const savedUser = localStorage.getItem('techstore_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showUserMenu();
+            } else {
+                showAuthButtons();
+            }
+        }
+
+        function showUserMenu() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('slide-in-right');
+            document.getElementById('welcomeUser').textContent = `Welcome, ${currentUser.name}!`;
+        }
+
+        function showAuthButtons() {
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('hidden');
+        }
+
+        function setupAuthEventListeners() {
+            // Login button
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                document.getElementById('loginModal').classList.remove('hidden');
+                this.classList.add('wiggle');
+                setTimeout(() => {
+                    this.classList.remove('wiggle');
+                }, 600);
+            });
+
+            // Register button
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                document.getElementById('registerModal').classList.remove('hidden');
+                this.classList.add('pulse-glow');
+                setTimeout(() => {
+                    this.classList.remove('pulse-glow');
+                }, 1000);
+            });
+
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                localStorage.removeItem('techstore_user');
+                showAuthButtons();
+                showSuccessMessage('Logged out successfully!', '👋');
+                this.classList.add('shake');
+                setTimeout(() => {
+                    this.classList.remove('shake');
+                }, 600);
+            });
+
+            // Close modals
+            document.getElementById('closeLogin').addEventListener('click', function() {
+                document.getElementById('loginModal').classList.add('hidden');
+            });
+
+            document.getElementById('closeRegister').addEventListener('click', function() {
+                document.getElementById('registerModal').classList.add('hidden');
+            });
+
+            // Switch between login and register
+            document.getElementById('switchToRegister').addEventListener('click', function() {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('registerModal').classList.remove('hidden');
+            });
+
+            document.getElementById('switchToLogin').addEventListener('click', function() {
+                document.getElementById('registerModal').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('hidden');
+            });
+
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const email = formData.get('loginEmail');
+                const password = formData.get('loginPassword');
+
+                const savedUsers = JSON.parse(localStorage.getItem('techstore_users') || '[]');
+                const user = savedUsers.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('techstore_user', JSON.stringify(user));
+                    document.getElementById('loginModal').classList.add('hidden');
+                    showUserMenu();
+                    showSuccessMessage('Welcome back!', '🎉');
+                    e.target.reset();
+                } else {
+                    showErrorMessage('Invalid email or password');
+                }
+            });
+
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const name = formData.get('registerName');
+                const email = formData.get('registerEmail');
+                const password = formData.get('registerPassword');
+                const confirmPassword = formData.get('confirmPassword');
+
+                if (password !== confirmPassword) {
+                    showErrorMessage('Passwords do not match');
+                    return;
+                }
+
+                const savedUsers = JSON.parse(localStorage.getItem('techstore_users') || '[]');
+                
+                if (savedUsers.find(u => u.email === email)) {
+                    showErrorMessage('User already exists with this email');
+                    return;
+                }
+
+                const newUser = { name, email, password };
+                savedUsers.push(newUser);
+                localStorage.setItem('techstore_users', JSON.stringify(savedUsers));
+
+                currentUser = newUser;
+                localStorage.setItem('techstore_user', JSON.stringify(newUser));
+                
+                document.getElementById('registerModal').classList.add('hidden');
+                showUserMenu();
+                showSuccessMessage('Account created successfully!', '🎉');
+                e.target.reset();
+            });
+        }
+
+        function showErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'fixed top-4 right-4 bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-4 rounded-lg shadow-xl z-50 transform transition-all shake';
+            errorDiv.innerHTML = `<div class="flex items-center"><span class="mr-2">⚠️</span><span>${message}</span></div>`;
+            document.body.appendChild(errorDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(errorDiv);
+            }, 3000);
+        }
+
+        // Modal controls with animations
+        document.getElementById('cartBtn').addEventListener('click', function() {
+            document.getElementById('cartModal').classList.remove('hidden');
+            this.classList.add('cart-bounce');
+            setTimeout(() => {
+                this.classList.remove('cart-bounce');
+            }, 600);
+        });
+
+        document.getElementById('closeCart').addEventListener('click', function() {
+            document.getElementById('cartModal').classList.add('hidden');
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                showErrorMessage('Your cart is empty!');
+                this.classList.add('shake');
+                setTimeout(() => {
+                    this.classList.remove('shake');
+                }, 600);
+                return;
+            }
+            document.getElementById('cartModal').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeCheckout').addEventListener('click', function() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        });
+
+        // Generate order number
+        function generateOrderNumber() {
+            return 'TS' + Date.now().toString().slice(-6);
+        }
+
+        // M-Pesa STK Push Payment Function
+        function initiateMpesaPayment(orderData) {
+            // Show M-Pesa processing modal
+            showMpesaProcessingModal(orderData);
+            
+            // Simulate M-Pesa STK push (in real implementation, this would call your backend API)
+            simulateMpesaSTKPush(orderData);
+        }
+
+        // Simulate M-Pesa STK Push
+        function simulateMpesaSTKPush(orderData) {
+            const customerPhone = orderData.customer.phone;
+            const amount = orderData.total;
+            
+            // Format phone number (remove leading 0 and add 254)
+            let formattedPhone = customerPhone;
+            if (formattedPhone.startsWith('0')) {
+                formattedPhone = '254' + formattedPhone.substring(1);
+            }
+            
+            // Show processing message
+            updateMpesaStatus('processing', `Sending payment request to ${customerPhone}...`);
+            
+            setTimeout(() => {
+                updateMpesaStatus('sent', `Payment request sent to ${customerPhone}. Please check your phone and enter your M-Pesa PIN.`);
+                
+                // Simulate user response time (15-60 seconds)
+                const responseTime = Math.random() * 45000 + 15000; // 15-60 seconds
+                
+                setTimeout(() => {
+                    // 90% success rate simulation
+                    const isSuccessful = Math.random() > 0.1;
+                    
+                    if (isSuccessful) {
+                        const transactionId = 'MP' + Date.now().toString().slice(-8);
+                        updateMpesaStatus('success', `Payment successful! Transaction ID: ${transactionId}`);
+                        
+                        // Complete the order
+                        setTimeout(() => {
+                            completeMpesaOrder(orderData, transactionId);
+                        }, 2000);
+                    } else {
+                        updateMpesaStatus('failed', 'Payment failed. Please try again or use alternative payment method.');
+                    }
+                }, responseTime);
+                
+            }, 2000);
+        }
+
+        // Complete M-Pesa order
+        function completeMpesaOrder(orderData, transactionId) {
+            // Clear cart
+            cart = [];
+            updateCartUI();
+            
+            // Close M-Pesa modal
+            document.getElementById('mpesaModal').classList.add('hidden');
+            
+            // Show success with transaction details
+            showMpesaSuccessModal(orderData, transactionId);
+        }
+
+        // Show M-Pesa processing modal
+        function showMpesaProcessingModal(orderData) {
+            const modal = document.getElementById('mpesaModal');
+            const orderNumber = document.getElementById('mpesaOrderNumber');
+            
+            orderNumber.textContent = orderData.orderNumber;
+            modal.classList.remove('hidden');
+            
+            // Reset modal state
+            document.getElementById('mpesaIcon').textContent = '📱';
+            document.getElementById('mpesaSpinner').classList.remove('hidden');
+            document.getElementById('retryMpesa').classList.add('hidden');
+            
+            // Update status
+            updateMpesaStatus('processing', 'Initializing M-Pesa payment...');
+        }
+
+        // Update M-Pesa status
+        function updateMpesaStatus(status, message) {
+            const mpesaIcon = document.getElementById('mpesaIcon');
+            const mpesaMessage = document.getElementById('mpesaMessage');
+            const mpesaSpinner = document.getElementById('mpesaSpinner');
+            const mpesaStatus = document.getElementById('mpesaStatus');
+            const retryBtn = document.getElementById('retryMpesa');
+            
+            mpesaMessage.textContent = message;
+            
+            switch(status) {
+                case 'processing':
+                    mpesaIcon.textContent = '📱';
+                    mpesaSpinner.classList.remove('hidden');
+                    mpesaStatus.className = 'bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-6 mb-8';
+                    retryBtn.classList.add('hidden');
+                    break;
+                    
+                case 'sent':
+                    mpesaIcon.textContent = '📲';
+                    mpesaSpinner.classList.remove('hidden');
+                    mpesaStatus.className = 'bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-xl p-6 mb-8';
+                    retryBtn.classList.add('hidden');
+                    break;
+                    
+                case 'success':
+                    mpesaIcon.textContent = '✅';
+                    mpesaSpinner.classList.add('hidden');
+                    mpesaStatus.className = 'bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6 mb-8';
+                    retryBtn.classList.add('hidden');
+                    break;
+                    
+                case 'failed':
+                    mpesaIcon.textContent = '❌';
+                    mpesaSpinner.classList.add('hidden');
+                    mpesaStatus.className = 'bg-gradient-to-r from-red-50 to-red-100 border border-red-200 rounded-xl p-6 mb-8';
+                    retryBtn.classList.remove('hidden');
+                    break;
+            }
+        }
+
+        // Show M-Pesa success modal
+        function showMpesaSuccessModal(orderData, transactionId) {
+            const modal = document.getElementById('mpesaSuccessModal');
+            const orderNumber = document.getElementById('successOrderNumber');
+            const transactionDetails = document.getElementById('transactionDetails');
+            const whatsappLink = document.getElementById('successWhatsappLink');
+            
+            orderNumber.textContent = orderData.orderNumber;
+            
+            transactionDetails.innerHTML = `
+                <h4 class="font-bold text-xl mb-4 text-green-800">💳 Payment Details</h4>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="font-medium">Transaction ID:</span>
+                        <span class="font-bold text-green-600">${transactionId}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-medium">Amount Paid:</span>
+                        <span class="font-bold text-green-600">KSh ${orderData.total.toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-medium">Phone Number:</span>
+                        <span class="font-bold">${orderData.customer.phone}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-medium">Payment Method:</span>
+                        <span class="font-bold">M-Pesa</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-medium">Status:</span>
+                        <span class="font-bold text-green-600">✅ Completed</span>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-green-100 rounded-lg">
+                    <p class="text-sm text-green-800">
+                        <strong>📦 Next Steps:</strong> We'll process your order and contact you within 2 hours with delivery details.
+                    </p>
+                </div>
+            `;
+            
+            const whatsappMessage = `Hi! My M-Pesa payment was successful. Order: ${orderData.orderNumber}, Transaction ID: ${transactionId}, Amount: KSh ${orderData.total.toLocaleString()}. Customer: ${orderData.customer.name}, Phone: ${orderData.customer.phone}`;
+            whatsappLink.href = `https://wa.me/254712305031?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            modal.classList.remove('hidden');
+            
+            // Show success message
+            showSuccessMessage('M-Pesa payment successful! 🎉', '💳');
+            
+            // Reset checkout form
+            document.getElementById('checkoutForm').reset();
+        }
+
+        // Checkout form
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const paymentMethod = formData.get('paymentMethod');
+            const customerPhone = formData.get('customerPhone');
+            const orderData = {
+                orderNumber: generateOrderNumber(),
+                customer: {
+                    name: formData.get('customerName'),
+                    email: formData.get('customerEmail'),
+                    phone: customerPhone,
+                    address: formData.get('customerAddress')
+                },
+                paymentMethod: paymentMethod,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+
+            // If M-Pesa is selected, initiate STK push
+            if (paymentMethod === 'mpesa') {
+                document.getElementById('checkoutModal').classList.add('hidden');
+                initiateMpesaPayment(orderData);
+            } else {
+                document.getElementById('checkoutModal').classList.add('hidden');
+                showPaymentInstructions(orderData);
+                cart = [];
+                updateCartUI();
+                e.target.reset();
+            }
+        });
+
+        // Show payment instructions (enhanced with animations)
+        function showPaymentInstructions(orderData) {
+            const modal = document.getElementById('paymentModal');
+            const orderNumber = document.getElementById('orderNumber');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            const whatsappLink = document.getElementById('whatsappLink');
+            
+            orderNumber.textContent = orderData.orderNumber;
+            
+            const whatsappMessage = `Hi! I've placed order ${orderData.orderNumber} for KSh ${orderData.total.toLocaleString()}. Customer: ${orderData.customer.name}, Phone: ${orderData.customer.phone}`;
+            whatsappLink.href = `https://wa.me/254712305031?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            if (orderData.paymentMethod === 'mpesa') {
+                paymentInstructions.innerHTML = `
+                    <h4 class="font-bold text-xl mb-4 text-green-800 bounce-in">📱 M-Pesa Payment Instructions</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.1s;"><span class="font-bold mr-2">1.</span> Go to M-Pesa on your phone</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.2s;"><span class="font-bold mr-2">2.</span> Select "Send Money"</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.3s;"><span class="font-bold mr-2">3.</span> Enter phone number: <strong class="text-green-600 ml-1">0712305031</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.4s;"><span class="font-bold mr-2">4.</span> Enter amount: <strong class="text-green-600 ml-1">KSh ${orderData.total.toLocaleString()}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.5s;"><span class="font-bold mr-2">5.</span> Use reference: <strong class="text-green-600 ml-1">${orderData.orderNumber}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.6s;"><span class="font-bold mr-2">6.</span> Complete the transaction</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.7s;"><span class="font-bold mr-2">7.</span> Send confirmation via WhatsApp below</p>
+                    </div>
+                `;
+            } else if (orderData.paymentMethod === 'bank') {
+                paymentInstructions.innerHTML = `
+                    <h4 class="font-bold text-xl mb-4 text-blue-800 bounce-in">🏦 Bank Transfer Instructions</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.1s;"><span class="font-bold mr-2">1.</span> Contact us on WhatsApp for bank details</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.2s;"><span class="font-bold mr-2">2.</span> Transfer amount: <strong class="text-green-600 ml-1">KSh ${orderData.total.toLocaleString()}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.3s;"><span class="font-bold mr-2">3.</span> Use reference: <strong class="text-green-600 ml-1">${orderData.orderNumber}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.4s;"><span class="font-bold mr-2">4.</span> Send proof of payment via WhatsApp</p>
+                        <p class="text-gray-600 italic mt-3 slide-up">We'll provide complete bank details via WhatsApp</p>
+                    </div>
+                `;
+            } else if (orderData.paymentMethod === 'airtel') {
+                paymentInstructions.innerHTML = `
+                    <h4 class="font-bold text-xl mb-4 text-purple-800 bounce-in">📲 Airtel Money Instructions</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.1s;"><span class="font-bold mr-2">1.</span> Dial *334# on your Airtel line</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.2s;"><span class="font-bold mr-2">2.</span> Select "Send Money"</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.3s;"><span class="font-bold mr-2">3.</span> Enter phone number: <strong class="text-purple-600 ml-1">0712305031</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.4s;"><span class="font-bold mr-2">4.</span> Enter amount: <strong class="text-purple-600 ml-1">KSh ${orderData.total.toLocaleString()}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.5s;"><span class="font-bold mr-2">5.</span> Use reference: <strong class="text-purple-600 ml-1">${orderData.orderNumber}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.6s;"><span class="font-bold mr-2">6.</span> Complete with your PIN</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.7s;"><span class="font-bold mr-2">7.</span> Send confirmation via WhatsApp</p>
+                    </div>
+                `;
+            } else if (orderData.paymentMethod === 'cash') {
+                paymentInstructions.innerHTML = `
+                    <h4 class="font-bold text-xl mb-4 text-orange-800 bounce-in">💵 Cash on Delivery Instructions</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.1s;"><span class="font-bold mr-2">1.</span> Your order has been confirmed</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.2s;"><span class="font-bold mr-2">2.</span> Amount to pay: <strong class="text-orange-600 ml-1">KSh ${orderData.total.toLocaleString()}</strong></p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.3s;"><span class="font-bold mr-2">3.</span> We'll contact you to arrange delivery</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.4s;"><span class="font-bold mr-2">4.</span> Pay cash when you receive your items</p>
+                        <p class="flex items-center stagger-animation" style="animation-delay: 0.5s;"><span class="font-bold mr-2">5.</span> Delivery within Nairobi: 1-2 business days</p>
+                        <p class="text-gray-600 italic mt-3 slide-up">No advance payment required! Pay when delivered.</p>
+                    </div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close payment modal
+        document.getElementById('closePayment').addEventListener('click', function() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        });
+
+        // M-Pesa modal event listeners
+        document.getElementById('cancelMpesa').addEventListener('click', function() {
+            document.getElementById('mpesaModal').classList.add('hidden');
+            showErrorMessage('M-Pesa payment cancelled');
+        });
+
+        document.getElementById('retryMpesa').addEventListener('click', function() {
+            // Get the current order data (you might need to store this globally)
+            const orderNumber = document.getElementById('mpesaOrderNumber').textContent;
+            // For demo purposes, we'll simulate retry
+            updateMpesaStatus('processing', 'Retrying M-Pesa payment...');
+            document.getElementById('retryMpesa').classList.add('hidden');
+            
+            // Simulate retry
+            setTimeout(() => {
+                const isSuccessful = Math.random() > 0.3; // 70% success rate on retry
+                if (isSuccessful) {
+                    const transactionId = 'MP' + Date.now().toString().slice(-8);
+                    updateMpesaStatus('success', `Payment successful! Transaction ID: ${transactionId}`);
+                    setTimeout(() => {
+                        // You'd need to reconstruct orderData here
+                        showSuccessMessage('Payment completed successfully!', '✅');
+                        document.getElementById('mpesaModal').classList.add('hidden');
+                    }, 2000);
+                } else {
+                    updateMpesaStatus('failed', 'Payment failed again. Please try a different payment method.');
+                }
+            }, 3000);
+        });
+
+        document.getElementById('closeMpesaSuccess').addEventListener('click', function() {
+            document.getElementById('mpesaSuccessModal').classList.add('hidden');
+        });
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            const modals = ['cartModal', 'checkoutModal', 'paymentModal', 'loginModal', 'registerModal', 'wishlistModal', 'mpesaModal', 'mpesaSuccessModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll effects
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-2xl');
+            } else {
+                header.classList.remove('shadow-2xl');
+            }
+        });
+
+        // Keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close any open modals
+                const modals = ['cartModal', 'checkoutModal', 'paymentModal', 'loginModal', 'registerModal', 'wishlistModal'];
+                modals.forEach(modalId => {
+                    document.getElementById(modalId).classList.add('hidden');
+                });
+                
+                // Hide search results
+                document.getElementById('searchResults').classList.add('hidden');
+            }
+        });
+
+        // Performance optimization: Lazy loading for images
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                }
+            });
+        });
+
+        // Initialize lazy loading when products are displayed
+        function initializeLazyLoading() {
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Add to cart with quantity selector (enhanced)
+        function addToCartWithQuantity(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({...product, quantity: quantity});
+            }
+
+            updateCartUI();
+            showSuccessMessage(`Added ${quantity} item(s) to cart!`, '🛒');
+            
+            // Enhanced animation
+            const cartBtn = document.getElementById('cartBtn');
+            cartBtn.classList.add('cart-bounce', 'pulse-glow');
+            setTimeout(() => {
+                cartBtn.classList.remove('cart-bounce', 'pulse-glow');
+            }, 600);
+        }
+
+        // Quick view functionality (bonus feature)
+        function quickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const quickViewModal = document.createElement('div');
+            quickViewModal.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+            quickViewModal.innerHTML = `
+                <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto zoom-in">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-3xl font-bold gradient-text">${product.name}</h2>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700 text-2xl hover-lift">✕</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-96 object-cover rounded-xl shadow-lg" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                            </div>
+                            <div>
+                                <div class="mb-4">
+                                    <span class="text-lg text-gray-600 font-medium">${product.brand}</span>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <div class="flex items-center space-x-1">
+                                            <span class="text-yellow-400">⭐</span>
+                                            <span class="text-sm text-gray-600">${product.rating}</span>
+                                        </div>
+                                        ${product.badge ? `<span class="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full">${product.badge}</span>` : ''}
+                                    </div>
+                                </div>
+                                
+                                <p class="text-gray-700 mb-6 leading-relaxed">${product.description}</p>
+                                
+                                ${product.features ? `
+                                    <div class="mb-6">
+                                        <h4 class="font-semibold mb-3">Key Features:</h4>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            ${product.features.map(feature => `
+                                                <div class="bg-blue-50 text-blue-800 text-sm px-3 py-2 rounded-lg">${feature}</div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="mb-6">
+                                    ${product.originalPrice ? `
+                                        <div class="text-lg text-gray-500 line-through mb-1">KSh ${product.originalPrice.toLocaleString()}</div>
+                                    ` : ''}
+                                    <div class="text-3xl font-bold gradient-text">KSh ${product.price.toLocaleString()}</div>
+                                    ${product.discount ? `
+                                        <div class="text-green-600 font-semibold">Save KSh ${(product.originalPrice - product.price).toLocaleString()} (${product.discount}% OFF)</div>
+                                    ` : ''}
+                                </div>
+                                
+                                <div class="flex gap-4">
+                                    <button onclick="addToCart(${product.id}); this.closest('.fixed').remove();" class="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all font-semibold shadow-lg glow-on-hover">
+                                        🛒 Add to Cart
+                                    </button>
+                                    <button onclick="toggleWishlist(${product.id})" class="bg-gray-100 text-gray-700 px-4 py-3 rounded-lg hover:bg-gray-200 transition-all hover-lift">
+                                        ${wishlist.find(item => item.id === product.id) ? '❤️' : '🤍'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(quickViewModal);
+            
+            // Close on outside click
+            quickViewModal.addEventListener('click', function(e) {
+                if (e.target === quickViewModal) {
+                    document.body.removeChild(quickViewModal);
+                }
+            });
+        }
+
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            // Add loading completion animation
+            document.body.classList.add('fade-in');
+            
+            // Initialize lazy loading
+            initializeLazyLoading();
+            
+            // Add welcome message for first-time visitors
+            if (!localStorage.getItem('techstore_visited')) {
+                setTimeout(() => {
+                    showSuccessMessage('Welcome to TechStore Kenya v12.0! 🇰🇪', '🎉');
+                    localStorage.setItem('techstore_visited', 'true');
+                }, 1000);
+            }
+        });
+
+        // Service Worker for offline functionality (Progressive Web App)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+
+        // Add to home screen prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button after 30 seconds
+            setTimeout(() => {
+                if (deferredPrompt) {
+                    const installBanner = document.createElement('div');
+                    installBanner.className = 'fixed bottom-4 left-4 right-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 rounded-lg shadow-xl z-50 bounce-in';
+                    installBanner.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold">Install TechStore Kenya</h4>
+                                <p class="text-sm opacity-90">Get the full app experience!</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="installApp()" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-all">Install</button>
+                                <button onclick="this.closest('.fixed').remove()" class="text-white hover:text-gray-200">✕</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(installBanner);
+                }
+            }, 30000);
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showSuccessMessage('App installed successfully!', '📱');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        // Analytics tracking (privacy-friendly)
+        function trackEvent(eventName, eventData = {}) {
+            // This would integrate with your analytics service
+            console.log('Event tracked:', eventName, eventData);
+        }
+
+        // Track important user actions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+
+            updateCartUI();
+            showSuccessMessage('Added to cart successfully!', '🛒');
+            
+            // Track the event
+            trackEvent('add_to_cart', {
+                product_id: productId,
+                product_name: product.name,
+                product_price: product.price,
+                product_category: product.category
+            });
+            
+            // Enhanced cart button animation
+            const cartBtn = document.getElementById('cartBtn');
+            cartBtn.classList.add('cart-bounce', 'pulse-glow');
+            setTimeout(() => {
+                cartBtn.classList.remove('cart-bounce', 'pulse-glow');
+            }, 600);
+        }
+
+        // Print functionality for orders
+        function printOrder(orderData) {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Order ${orderData.orderNumber} - TechStore Kenya</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; }
+                        .order-details { margin-bottom: 20px; }
+                        .items-table { width: 100%; border-collapse: collapse; }
+                        .items-table th, .items-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        .items-table th { background-color: #f2f2f2; }
+                        .total { font-size: 18px; font-weight: bold; text-align: right; margin-top: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>🇰🇪 TechStore Kenya</h1>
+                        <h2>Order Confirmation</h2>
+                        <p>Order #${orderData.orderNumber}</p>
+                    </div>
+                    
+                    <div class="order-details">
+                        <h3>Customer Information</h3>
+                        <p><strong>Name:</strong> ${orderData.customer.name}</p>
+                        <p><strong>Email:</strong> ${orderData.customer.email}</p>
+                        <p><strong>Phone:</strong> ${orderData.customer.phone}</p>
+                        <p><strong>Address:</strong> ${orderData.customer.address}</p>
+                        <p><strong>Payment Method:</strong> ${orderData.paymentMethod.toUpperCase()}</p>
+                    </div>
+                    
+                    <h3>Order Items</h3>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Brand</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orderData.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.brand}</td>
+                                    <td>KSh ${item.price.toLocaleString()}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>KSh ${(item.price * item.quantity).toLocaleString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <div class="total">
+                        <p>Total Amount: KSh ${orderData.total.toLocaleString()}</p>
+                    </div>
+                    
+                    <div style="margin-top: 30px; text-align: center; color: #666;">
+                        <p>Thank you for shopping with TechStore Kenya!</p>
+                        <p>Contact: +254 712 305 031 | ceasermwangangi@gmail.com</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Initialize products display on page load - FIXED VERSION
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, initializing products...');
+            console.log('Total products available:', products.length);
+            
+            // Force display products immediately
+            displayProducts();
+            updateCartUI();
+            updateWishlistUI();
+            checkAuthStatus();
+            setupAuthEventListeners();
+            setupSearchFunctionality();
+            setupSortFunctionality();
+            setupScrollAnimations();
+            setupStaggeredAnimations();
+            
+            // Double-check products are displayed
+            setTimeout(() => {
+                const productGrid = document.getElementById('productGrid');
+                if (productGrid && productGrid.children.length === 0) {
+                    console.log('Products not displayed, forcing reload...');
+                    displayProducts();
+                }
+            }, 100);
+        });
+
+        // Also initialize on window load as backup
+        window.addEventListener('load', function() {
+            console.log('Window fully loaded, ensuring products are displayed...');
+            const productGrid = document.getElementById('productGrid');
+            if (productGrid && productGrid.children.length === 0) {
+                console.log('Backup initialization triggered');
+                displayProducts();
+            }
+        });
+
+        console.log('🇰🇪 TechStore Kenya v12.0 - Fully Loaded with 80+ Products & Advanced Features! 🚀');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992ae91c147c6ae4',t:'MTc2MTE1NjE5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
